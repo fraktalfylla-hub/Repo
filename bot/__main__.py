@@ -58,6 +58,10 @@ def main(argv=None):
     data_args(sp)
     sp.add_argument("--runs", type=int, default=200)
 
+    sp = sub.add_parser("check", help="verify the Bybit API connection (read-only by default)")
+    sp.add_argument("--test-trade", action="store_true",
+                    help="open the minimum size with a stop-loss, move the stop, then close")
+
     sp = sub.add_parser("run", help="live loop")
     sp.add_argument("--mode", choices=["paper", "exchange"], default="paper")
     sp.add_argument("--poll", type=int, default=20)
@@ -67,7 +71,7 @@ def main(argv=None):
     try:
         cfg = load_config(args.config)
     except FileNotFoundError:
-        if args.cmd == "run":
+        if args.cmd in ("run", "check"):
             sys.exit(f"Config file {args.config} not found (copy config.example.yaml)")
         cfg = load_config(None)
     for w in validate(cfg):
@@ -112,6 +116,10 @@ def main(argv=None):
               f"{' (trailing)' if cfg.prop.trailing_drawdown else ''}, {cfg.prop.max_days} days")
         _print({k: v for k, v in res.items() if k != "outcomes"})
         print("  (overlapping windows: not independent trials, read as indicative only)")
+
+    elif args.cmd == "check":
+        from .check import run_check
+        run_check(cfg, args.test_trade)
 
     elif args.cmd == "run":
         from .live import Runner, check_real_money_guard

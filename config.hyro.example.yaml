@@ -1,0 +1,32 @@
+# HyroTrader $5K Trial via Bybit. Copy to config.yaml.
+# Rules from Hyro's trial page (check that they are still the same):
+#   profit target 5 %, daily drawdown 5 % of STARTING balance, max loss 10 %,
+#   min 5 trading days, no single day > 40 % of the profit target, 7 days.
+
+exchange:
+  id: bybit
+  symbol: BTC/USDT:USDT
+  timeframe: 1h
+  testnet: false             # Hyro's account is a real Bybit account (needs ALLOW_REAL_MONEY=yes)
+
+initial_equity: 5000
+
+risk:
+  risk_per_trade: 0.005      # 25 USDT per trade on 5 000
+  max_position_frac: 2.0
+  max_daily_loss: 0.02       # bot stops for the day at -2 % (Hyro's limit is -5 %)
+  max_drawdown: 0.06         # bot stops for good at -6 % (Hyro's limit is -10 %)
+  trailing_drawdown: false
+  profit_target: 0.05        # bot stops when +5 % is reached
+  kill_switch_file: STOP
+  day_reset_hour_utc: 0      # check when Hyro's trading day resets
+
+prop:
+  enabled: true
+  daily_loss_limit: 0.05
+  max_drawdown: 0.10
+  trailing_drawdown: false
+  profit_target: 0.05
+  max_days: 7
+  min_trading_days: 5
+  max_risk_per_trade: null
