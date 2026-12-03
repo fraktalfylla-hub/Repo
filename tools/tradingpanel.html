@@ -1,0 +1,453 @@
+<title>Tradingpanel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool for a prop trader, read beside the exchange
+   IDEA a precision instrument: one long scale for the account, a price ladder for the trade
+   PICTURE the price ladder (stop, entry, 1R-3R, target) drawn to scale, plus the account runway scale
+   COLOUR aluminium ground, black ink, orange pointer; green long / red short only for signs
+   TYPE Geist 500 + Geist, Geist Mono for prices
+   LAYOUT runway band across the top; calculator inputs left, ladder + size right; journal below. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0d0e10,#ececee);--mute:light-dark(#5b5f66,#9ba0a8);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--up:light-dark(#0a7f5a,#3ccf95);--dn:light-dark(#c2362b,#ff6b5e);--warn:light-dark(#9a5b00,#ffb347)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+.sub{color:var(--mute);margin:6px 0 0}
+.mono,.num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.status{font-size:14px;color:var(--mute)}
+#runway{position:relative;height:120px;margin-top:18px}
+#runway svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:14px}
+.kpi b{display:block;font-size:26px;font-weight:600;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid{display:grid;gap:16px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.journal{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 10px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:500 16px Geist,sans-serif;padding:10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button.long[aria-pressed=true]{background:var(--up);color:#fff}
+.seg button.short[aria-pressed=true]{background:var(--dn);color:#fff}
+.btn{border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 16px Geist,sans-serif;padding:11px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.size{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.size .big{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.fig{position:relative;min-height:330px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Geist Mono",monospace;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.warns{list-style:none;padding:0;margin:10px 0 0}
+.warns li{font-size:14px;padding:6px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);margin-top:6px}
+.warns li.ok{border-color:var(--up);background:color-mix(in srgb,var(--up) 10%,transparent)}
+.verdict{font-size:20px;font-weight:600;margin:4px 0 2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:12px 0}
+.stats div{border-top:1px solid var(--line);padding-top:6px}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute)}
+td.r{text-align:right}
+.pos{color:var(--up)}.neg{color:var(--dn)}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;padding:6px;min-height:32px}
+.del.confirm{color:var(--dn);font-weight:600}
+.empty{color:var(--mute);padding:18px 0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)}
+.chk input{width:auto}
+@media(max-width:600px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:290px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="head">
+    <div><h1>Tradingpanel</h1><p class="sub">Positionsstorlek, regelvakt och journal för ditt propkonto.</p></div>
+    <div class="status" id="saveState">Laddar…</div>
+  </div>
+  <div id="runway" aria-label="Kontots marginal till regelgränserna"></div>
+  <div class="kpis">
+    <div class="kpi"><b class="num" id="kToday">–</b><span>kvar idag innan dagsgränsen</span></div>
+    <div class="kpi"><b class="num" id="kDD">–</b><span>kvar till max drawdown</span></div>
+    <div class="kpi"><b class="num" id="kOwn">–</b><span>kvar till din egen stoppgräns</span></div>
+    <div class="kpi"><b class="num" id="kLosses">–</b><span>förluster i rad du tål idag</span></div>
+  </div>
+  <details id="rulesBox">
+    <summary>Konto och regler (fyll i från Breakouts villkor för ditt konto)</summary>
+    <div class="row row3" style="margin-top:12px">
+      <div><label for="sStart">Startsaldo</label><input id="sStart" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sBal">Saldo nu (inkl. öppna)</label><input id="sBal" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sDay">Saldo vid dagens start</label><input id="sDay" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sPeak">Högsta saldo hittills</label><input id="sPeak" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sDaily">Daglig förlustgräns %</label><input id="sDaily" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sMaxDD">Max drawdown %</label><input id="sMaxDD" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sMaxRisk">Max risk per affär %</label><input id="sMaxRisk" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sLev">Max hävstång</label><input id="sLev" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="sBuf">Egen marginal % av dagsgränsen</label><input id="sBuf" type="number" inputmode="decimal" step="any"></div>
+    </div>
+    <label class="chk"><input id="sTrail" type="checkbox"> Drawdown räknas från högsta saldo (trailing)</label>
+    <p class="note">Förifyllt med exempel. Byt till dina egna siffror; de sparas privat för dig.</p>
+  </details>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap grid calc">
+  <div class="panel">
+    <h2>Ny affär</h2>
+    <div class="seg" role="group" aria-label="Riktning">
+      <button type="button" class="long" id="bLong" aria-pressed="true">Long</button>
+      <button type="button" class="short" id="bShort" aria-pressed="false">Short</button>
+    </div>
+    <div class="row">
+      <div><label for="cCoin">Coin</label><input id="cCoin" value="BTC" autocomplete="off"></div>
+      <div><label for="cRisk">Risk % av saldot</label><input id="cRisk" type="number" inputmode="decimal" step="0.1" value="0.5"></div>
+      <div><label for="cEntry">Ingång</label><input id="cEntry" type="number" inputmode="decimal" step="any" value="92400"></div>
+      <div><label for="cStop">Stop-loss</label><input id="cStop" type="number" inputmode="decimal" step="any" value="91200"></div>
+      <div><label for="cTarget">Mål (valfritt)</label><input id="cTarget" type="number" inputmode="decimal" step="any" value="95400"></div>
+      <div><label for="cFee">Avgift + slippage % per sida</label><input id="cFee" type="number" inputmode="decimal" step="0.01" value="0.08"></div>
+    </div>
+    <ul class="warns" id="warns"></ul>
+  </div>
+  <div class="panel">
+    <div class="size">
+      <div><span class="big num" id="oQty">–</span> <span id="oCoin" class="mono"></span></div>
+      <div class="num" id="oNotional"></div>
+    </div>
+    <div class="num" id="oDetail" style="color:var(--mute);font-size:14px;margin-top:6px"></div>
+    <div class="fig" id="ladder"></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap grid journal">
+  <form class="panel" id="tradeForm">
+    <h2>Logga affär</h2>
+    <div class="seg" role="group" aria-label="Riktning för loggad affär">
+      <button type="button" class="long" id="jLong" aria-pressed="true">Long</button>
+      <button type="button" class="short" id="jShort" aria-pressed="false">Short</button>
+    </div>
+    <div class="seg" role="group" aria-label="Stil">
+      <button type="button" id="jDay" aria-pressed="true">Daytrade</button>
+      <button type="button" id="jSwing" aria-pressed="false">Swing</button>
+    </div>
+    <div class="row">
+      <div><label for="jDate">Datum</label><input id="jDate" type="date" required></div>
+      <div><label for="jCoin">Coin</label><input id="jCoin" required autocomplete="off"></div>
+      <div><label for="jEntry">Ingång</label><input id="jEntry" type="number" step="any" inputmode="decimal" required></div>
+      <div><label for="jStop">Stop vid ingång</label><input id="jStop" type="number" step="any" inputmode="decimal" required></div>
+      <div><label for="jExit">Utgång</label><input id="jExit" type="number" step="any" inputmode="decimal" required></div>
+      <div><label for="jPnl">Resultat (valfritt, efter avgifter)</label><input id="jPnl" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="jQty">Storlek (behövs med resultat)</label><input id="jQty" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="jSetup">Setup</label><input id="jSetup" list="setups" placeholder="t.ex. breakout, retest" autocomplete="off"><datalist id="setups"></datalist></div>
+    </div>
+    <label for="jNote">Anteckning</label><textarea id="jNote" rows="2"></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" type="submit">Spara affär</button>
+      <button class="btn ghost" type="button" id="fromCalc">Hämta från kalkylatorn</button>
+    </div>
+    <p class="note" id="formMsg"></p>
+  </form>
+  <div class="panel">
+    <h2>Har du en edge?</h2>
+    <div class="verdict" id="verdict">Inga affärer loggade än</div>
+    <div class="note" id="verdictWhy" style="margin-top:0">Logga varje affär, även förlusterna. Efter 30–50 affärer går det att se om ditt förväntade utfall är positivt.</div>
+    <div class="stats" id="stats"></div>
+    <div class="fig" id="curve" style="min-height:220px" aria-label="Kumulativt resultat i R"></div>
+    <div class="scroll" style="margin-top:12px"><table id="tbl"></table></div>
+  </div>
+</div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : NaN; };
+const money = v => Number.isFinite(v) ? v.toLocaleString('sv-SE', {maximumFractionDigits: 0}) : '–';
+const price = v => !Number.isFinite(v) ? '–' : v.toLocaleString('sv-SE', {maximumFractionDigits: v >= 1000 ? 1 : v >= 1 ? 3 : 6});
+const qtyFmt = v => !Number.isFinite(v) ? '–' : v.toLocaleString('sv-SE', {maximumSignificantDigits: 4});
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+
+const DEFAULTS = {start:10000, balance:10000, dayStart:10000, peak:10000, daily:5, maxDD:10, maxRisk:3, lev:5, buf:40, trail:false};
+let S = {...DEFAULTS};
+let trades = [];
+let calcSide = 1, jSide = 1, jStyle = 'day';
+let db = null, base = null, saveTimer = null;
+const MAP = {sStart:'start', sBal:'balance', sDay:'dayStart', sPeak:'peak', sDaily:'daily', sMaxDD:'maxDD', sMaxRisk:'maxRisk', sLev:'lev', sBuf:'buf'};
+
+function setState(t){ $('saveState').textContent = t; }
+
+function account(){
+  const ref = S.trail ? Math.max(S.peak, S.balance) : S.start;
+  const ddFloor = ref * (1 - S.maxDD/100);
+  const dayFloor = S.dayStart * (1 - S.daily/100);
+  const floor = Math.max(ddFloor, dayFloor);
+  const ownFloor = Math.max(ddFloor, S.dayStart * (1 - S.daily/100 * (1 - S.buf/100)));
+  return {ref, ddFloor, dayFloor, floor, ownFloor, today: S.balance - floor, toDD: S.balance - ddFloor, own: S.balance - ownFloor};
+}
+
+function drawRunway(){
+  const el = $('runway'), W = el.clientWidth, H = el.clientHeight, a = account();
+  const lo = Math.min(a.ddFloor, a.dayFloor, S.balance) * 0.995, hi = Math.max(a.ref, S.balance, S.dayStart) * 1.003;
+  const L = 8, R = W - 8, x = v => L + (v - lo) / (hi - lo) * (R - L), y = 62;
+  const ticks = [];
+  for (let i = 0; i <= 40; i++){ const xx = L + i/40*(R-L); ticks.push(`<line x1="${xx}" x2="${xx}" y1="${y-(i%5?6:12)}" y2="${y}" stroke="var(--line)"/>`); }
+  const mark = (v, label, col, up) => `<line x1="${x(v)}" x2="${x(v)}" y1="${y-22}" y2="${y+10}" stroke="${col}" stroke-width="2"/><text x="${Math.min(Math.max(x(v),60),W-60)}" y="${up?y-28:y+28}" text-anchor="middle" style="fill:${col}">${label}</text>`;
+  const bad = S.balance <= a.floor, col = bad ? 'var(--dn)' : 'var(--acc)';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <rect x="${L}" y="${y}" width="${Math.max(0,x(a.floor)-L)}" height="6" fill="var(--dn)" opacity=".35"/>
+    <rect x="${x(a.floor)}" y="${y}" width="${Math.max(0,x(a.ownFloor)-x(a.floor))}" height="6" fill="var(--warn)" opacity=".35"/>
+    <rect x="${x(a.ownFloor)}" y="${y}" width="${Math.max(0,R-x(a.ownFloor))}" height="6" fill="var(--up)" opacity=".25"/>
+    ${ticks.join('')}
+    ${mark(a.ddFloor, 'max DD ' + money(a.ddFloor), 'var(--dn)', false)}
+    ${Math.abs(x(a.dayFloor)-x(a.ddFloor)) > 90 ? mark(a.dayFloor, 'dagsgräns ' + money(a.dayFloor), 'var(--dn)', false) : ''}
+    ${Math.abs(x(a.ownFloor)-x(a.dayFloor)) > 90 ? mark(a.ownFloor, 'egen gräns', 'var(--warn)', false) : ''}
+    <polygon points="${x(S.balance)-9},${y-30} ${x(S.balance)+9},${y-30} ${x(S.balance)},${y-14}" fill="${col}"/>
+    <text x="${Math.min(Math.max(x(S.balance),70),W-70)}" y="${y-38}" text-anchor="middle" style="font-weight:600">saldo ${money(S.balance)}</text>
+  </svg>`;
+  $('kToday').textContent = money(a.today);
+  $('kDD').textContent = money(a.toDD);
+  $('kOwn').textContent = money(a.own);
+  const risk = S.balance * num($('cRisk').value) / 100;
+  $('kLosses').textContent = risk > 0 ? Math.max(0, Math.floor(a.own / risk)) : '–';
+  for (const k of ['kToday','kOwn']) $(k).style.color = num($(k).textContent.replace(/\s/g,'')) <= 0 ? 'var(--dn)' : '';
+}
+
+function calc(){
+  const e = num($('cEntry').value), s = num($('cStop').value), t = num($('cTarget').value);
+  const riskPct = num($('cRisk').value), fee = num($('cFee').value) / 100 || 0;
+  const dist = Math.abs(e - s), riskAmt = S.balance * riskPct / 100;
+  const qty = dist > 0 ? riskAmt / dist : NaN, notional = qty * e, lev = notional / S.balance;
+  const feeCost = notional * fee * 2, feeR = feeCost / riskAmt;
+  const rr = Number.isFinite(t) && dist > 0 ? calcSide * (t - e) / dist : NaN;
+  return {e, s, t, dist, riskPct, riskAmt, qty, notional, lev, feeCost, feeR, rr, fee};
+}
+
+function renderCalc(){
+  const c = calc(), a = account(), w = [];
+  const wrongSide = Number.isFinite(c.e) && Number.isFinite(c.s) && (calcSide > 0 ? c.s >= c.e : c.s <= c.e);
+  if (wrongSide) w.push(['Stoppen ligger på fel sida om ingången för en ' + (calcSide > 0 ? 'long' : 'short') + '.']);
+  if (c.riskPct > S.maxRisk) w.push([`Risken ${c.riskPct} % är över din regel på ${S.maxRisk} % per affär.`]);
+  if (c.riskAmt * 1.3 > a.own && !wrongSide) w.push([`Slår stoppen (med lite slippage) hamnar du under din egen stoppgräns idag. Kvar: ${money(a.own)}.`]);
+  if (c.lev > S.lev) w.push([`Positionen kräver ${c.lev.toFixed(1)}x hävstång, över gränsen ${S.lev}x. Flytta stoppen längre bort eller minska risken.`]);
+  if (c.feeR > 0.15) w.push([`Avgifterna tar ${(c.feeR*100).toFixed(0)} % av risken. Stoppen är tajt; affären behöver röra sig mycket för att avgifterna ska spela mindre roll.`]);
+  if (Number.isFinite(c.rr) && c.rr < 1.5 && c.rr > 0) w.push([`Målet ger bara ${c.rr.toFixed(2)} R. Under ~1,5 R behöver du vinna ofta för att gå plus.`]);
+  if (!w.length && !wrongSide && c.qty > 0) w.push(['Inom alla dina regler.', 'ok']);
+  $('warns').innerHTML = w.map(([m, k]) => `<li class="${k || ''}">${esc(m)}</li>`).join('');
+  const ok = !wrongSide && c.qty > 0;
+  $('oQty').textContent = ok ? qtyFmt(c.qty) : '–';
+  $('oCoin').textContent = $('cCoin').value.toUpperCase();
+  $('oNotional').textContent = ok ? `värde ${money(c.notional)} · ${c.lev.toFixed(2)}x` : '';
+  $('oDetail').textContent = ok ? `Risk ${money(c.riskAmt)} (${c.riskPct} %) · avgifter ≈ ${money(c.feeCost)} (${c.feeR.toFixed(2)} R)` + (Number.isFinite(c.rr) ? ` · mål ${c.rr.toFixed(2)} R` : '') : 'Ange ingång och stop-loss.';
+  drawLadder(c, ok);
+  drawRunway();
+}
+
+function drawLadder(c, ok){
+  const el = $('ladder'), W = el.clientWidth, H = el.clientHeight;
+  if (!ok){ el.innerHTML = ''; return; }
+  const lv = [{p: c.s, r: -1, label: 'stop', col: 'var(--dn)'}, {p: c.e, r: 0, label: 'ingång', col: 'var(--ink)'}];
+  for (const r of [1, 2, 3]) lv.push({p: c.e + calcSide * r * c.dist, r, label: r + ' R', col: 'var(--mute)'});
+  if (Number.isFinite(c.rr) && c.rr > 0) lv.push({p: c.t, r: c.rr, label: 'mål', col: 'var(--acc)'});
+  const ps = lv.map(l => l.p), lo = Math.min(...ps), hi = Math.max(...ps), pad = 22;
+  const y = p => pad + (hi - p) / (hi - lo || 1) * (H - 2 * pad);
+  const axisX = Math.min(170, W * 0.42), barX = axisX + 14, barW = Math.max(30, Math.min(70, W * 0.12));
+  const yE = y(c.e), yS = y(c.s), y3 = y(c.e + calcSide * 3 * c.dist);
+  let out = `<rect x="${barX}" y="${Math.min(yE,yS)}" width="${barW}" height="${Math.abs(yS-yE)}" fill="var(--dn)" opacity=".18"/>
+    <rect x="${barX}" y="${Math.min(yE,y3)}" width="${barW}" height="${Math.abs(y3-yE)}" fill="var(--up)" opacity=".14"/>
+    <line x1="${axisX}" x2="${axisX}" y1="${pad}" y2="${H-pad}" stroke="var(--line)"/>`;
+  const used = [];
+  for (const l of lv.sort((a, b) => b.p - a.p)){
+    let ty = y(l.p) + 4; while (used.some(u => Math.abs(u - ty) < 16)) ty += 16; used.push(ty);
+    const pnl = l.r * c.riskAmt;
+    out += `<line x1="${axisX-6}" x2="${barX+barW+8}" y1="${y(l.p)}" y2="${y(l.p)}" stroke="${l.col}" stroke-width="${l.r===0||l.label==='mål'?2:1}" ${l.label.endsWith('R')?'stroke-dasharray="3 3"':''}/>
+      <text x="${axisX-10}" y="${ty}" text-anchor="end">${esc(price(l.p))}</text>
+      <text x="${barX+barW+14}" y="${ty}" style="fill:${l.col}">${esc(l.label)}${l.r!==0?`  ${pnl>0?'+':''}${money(pnl)}`:''}</text>`;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${out}</svg>`;
+}
+
+function tradeR(t){
+  const d = Math.abs(t.entry - t.stop); if (!(d > 0)) return NaN;
+  if (Number.isFinite(t.pnl) && t.qty > 0) return t.pnl / (t.qty * d);
+  return t.side * (t.exit - t.entry) / d;
+}
+
+function summarize(list){
+  const rs = list.map(tradeR).filter(Number.isFinite), n = rs.length;
+  if (!n) return {n: 0};
+  const mean = rs.reduce((a, b) => a + b, 0) / n;
+  const sd = n > 1 ? Math.sqrt(rs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1)) : 0;
+  const wins = rs.filter(r => r > 0), losses = rs.filter(r => r <= 0);
+  const pf = losses.length && losses.reduce((a, b) => a + b, 0) < 0 ? wins.reduce((a, b) => a + b, 0) / -losses.reduce((a, b) => a + b, 0) : NaN;
+  return {n, mean, sd, lo: mean - 1.96 * sd / Math.sqrt(n), hi: mean + 1.96 * sd / Math.sqrt(n), win: wins.length / n, pf, total: rs.reduce((a, b) => a + b, 0), rs};
+}
+
+function renderJournal(){
+  const sorted = [...trades].sort((a, b) => (a.date + a.created).localeCompare(b.date + b.created));
+  const s = summarize(sorted);
+  const f = (v, d = 2) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '–';
+  if (!s.n){
+    $('verdict').textContent = 'Inga affärer loggade än';
+    $('verdictWhy').textContent = 'Logga varje affär, även förlusterna. Efter 30–50 affärer går det att se om ditt förväntade utfall är positivt.';
+  } else if (s.n < 20){
+    $('verdict').textContent = `För tidigt att säga (${s.n} affärer)`;
+    $('verdictWhy').textContent = `Snitt ${f(s.mean)} R per affär hittills. Med så få affärer kan nästan vilket resultat som helst vara tur. Logga minst 30.`;
+  } else if (s.lo > 0){
+    $('verdict').textContent = 'Positiv edge, statistiskt säkerställd';
+    $('verdictWhy').textContent = `Snitt ${f(s.mean)} R per affär; 95 % intervall ${f(s.lo)} till ${f(s.hi)} R ligger helt över noll.`;
+  } else if (s.hi < 0){
+    $('verdict').textContent = 'Negativ edge';
+    $('verdictWhy').textContent = `Snitt ${f(s.mean)} R per affär; hela intervallet ${f(s.lo)} till ${f(s.hi)} R är under noll. Ändra något innan du fortsätter.`;
+  } else {
+    $('verdict').textContent = 'Inte bevisad än';
+    $('verdictWhy').textContent = `Snitt ${f(s.mean)} R per affär, men intervallet ${f(s.lo)} till ${f(s.hi)} R innehåller noll. Fler affärer behövs.`;
+  }
+  const groups = [['Long', t => t.side > 0], ['Short', t => t.side < 0], ['Daytrade', t => t.style === 'day'], ['Swing', t => t.style === 'swing']];
+  const cells = s.n ? [
+    [f(s.mean) + ' R', 'förväntat per affär'], [Math.round(s.win * 100) + ' %', 'vinnande affärer'],
+    [f(s.pf), 'profit factor'], [f(s.total, 1) + ' R', 'totalt'],
+    ...groups.map(([name, fn]) => { const g = summarize(sorted.filter(fn)); return [g.n ? f(g.mean) + ' R' : '–', `${name} (${g.n || 0})`]; })
+  ] : [];
+  $('stats').innerHTML = cells.map(([b, span]) => `<div><b class="num">${esc(b)}</b><span>${esc(span)}</span></div>`).join('');
+  drawCurve(s.n ? s.rs : []);
+  const setups = [...new Set(trades.map(t => t.setup).filter(Boolean))];
+  $('setups').innerHTML = setups.map(x => `<option value="${esc(x)}">`).join('');
+  const rows = [...sorted].reverse();
+  $('tbl').innerHTML = rows.length ? `<thead><tr><th>Datum</th><th>Coin</th><th>Sida</th><th>Stil</th><th>Setup</th><th class="r">R</th><th></th></tr></thead><tbody>` +
+    rows.map(t => { const r = tradeR(t); return `<tr><td class="num">${esc(t.date)}</td><td>${esc(t.coin)}</td><td class="${t.side>0?'pos':'neg'}">${t.side>0?'Long':'Short'}</td><td>${t.style==='swing'?'Swing':'Day'}</td><td>${esc(t.setup||'')}</td><td class="r num ${r>0?'pos':'neg'}">${f(r)}</td><td><button class="del" data-id="${esc(t.id)}">Ta bort</button></td></tr>`; }).join('') + '</tbody>'
+    : '<tbody><tr><td class="empty">Din journal är tom. Logga din första affär till vänster.</td></tr></tbody>';
+}
+
+function drawCurve(rs){
+  const el = $('curve'), W = el.clientWidth, H = el.clientHeight;
+  if (rs.length < 2){ el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--line)"/><text x="${W/2}" y="${H/2-10}" text-anchor="middle" style="fill:var(--mute)">kurvan över ditt resultat i R visas efter 2 affärer</text></svg>`; return; }
+  const cum = [0]; rs.forEach(r => cum.push(cum[cum.length - 1] + r));
+  const lo = Math.min(0, ...cum), hi = Math.max(0, ...cum), L = 44, R = W - 12, T = 12, B = H - 24;
+  const x = i => L + i / (cum.length - 1) * (R - L), y = v => T + (hi - v) / (hi - lo || 1) * (B - T);
+  const pts = cum.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  const last = cum[cum.length - 1];
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <line x1="${L}" x2="${R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>
+    <text x="${L-8}" y="${y(0)+4}" text-anchor="end">0 R</text>
+    <text x="${L-8}" y="${y(hi)+4}" text-anchor="end">${hi.toFixed(0)}</text>
+    ${lo < 0 ? `<text x="${L-8}" y="${y(lo)+4}" text-anchor="end">${lo.toFixed(0)}</text>` : ''}
+    <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${x(cum.length-1)}" cy="${y(last)}" r="4" fill="var(--acc)"/>
+    <text x="${R}" y="${H-6}" text-anchor="end" style="fill:var(--mute)">${rs.length} affärer</text>
+  </svg>`;
+}
+
+// ---- storage: private db per viewer, browser storage as fallback
+function local(key, val){ try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
+
+function saveSettings(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    local('tp_settings', S);
+    if (!base) { setState('Sparat i den här webbläsaren'); return; }
+    try { setState('Sparar…'); await db.doc(base + '/settings/main').set({...S}); setState('Sparat'); }
+    catch (e) { setState('Kunde inte spara: ' + (e.code || 'fel')); }
+  }, 600);
+}
+
+async function addTrade(t){
+  if (base){
+    try { await db.collection(base + '/trades').doc(t.id).set(t); return; }
+    catch (e) { $('formMsg').textContent = 'Kunde inte spara: ' + (e.code || 'fel'); throw e; }
+  }
+  trades.push(t); local('tp_trades', trades); renderJournal();
+}
+
+async function removeTrade(id){
+  if (base){ try { await db.collection(base + '/trades').doc(id).delete(); } catch (e) { setState('Kunde inte ta bort'); } return; }
+  trades = trades.filter(t => t.id !== id); local('tp_trades', trades); renderJournal();
+}
+
+function fillSettings(){
+  for (const [id, k] of Object.entries(MAP)) $(id).value = S[k];
+  $('sTrail').checked = !!S.trail;
+}
+
+async function boot(){
+  const ls = local('tp_settings'); if (ls) S = {...DEFAULTS, ...ls};
+  trades = local('tp_trades') || [];
+  fillSettings(); renderCalc(); renderJournal();
+  setState('Sparas i den här webbläsaren');
+  const claude = window.claude;
+  if (!claude?.use) return;
+  const timer = setTimeout(() => setState('Sparas i den här webbläsaren'), 10000);
+  try {
+    const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const id = u ? await u.id() : null;
+    if (!d || !id){ clearTimeout(timer); return; }
+    db = d; base = 'data/users/' + id;
+    const snap = await db.doc(base + '/settings/main').get();
+    if (snap.exists) { S = {...DEFAULTS, ...snap.data()}; fillSettings(); renderCalc(); }
+    db.collection(base + '/trades').onSnapshot(q => {
+      clearTimeout(timer);
+      trades = q.docs.map(x => ({...x.data(), id: x.id}));
+      renderJournal(); setState('Sparat privat för dig');
+    }, e => { clearTimeout(timer); setState('Kunde inte läsa journalen: ' + (e.code || 'fel')); });
+  } catch (e) { clearTimeout(timer); setState('Sparas i den här webbläsaren'); }
+}
+
+// ---- events
+const seg = (a, b, on) => { $(a).setAttribute('aria-pressed', on); $(b).setAttribute('aria-pressed', !on); };
+$('bLong').onclick = () => { calcSide = 1; seg('bLong', 'bShort', true); renderCalc(); };
+$('bShort').onclick = () => { calcSide = -1; seg('bLong', 'bShort', false); renderCalc(); };
+$('jLong').onclick = () => { jSide = 1; seg('jLong', 'jShort', true); };
+$('jShort').onclick = () => { jSide = -1; seg('jLong', 'jShort', false); };
+$('jDay').onclick = () => { jStyle = 'day'; seg('jDay', 'jSwing', true); };
+$('jSwing').onclick = () => { jStyle = 'swing'; seg('jDay', 'jSwing', false); };
+for (const id of ['cCoin', 'cRisk', 'cEntry', 'cStop', 'cTarget', 'cFee']) $(id).addEventListener('input', renderCalc);
+for (const [id, k] of Object.entries(MAP)) $(id).addEventListener('input', () => { const v = num($(id).value); if (Number.isFinite(v)) { S[k] = v; renderCalc(); saveSettings(); } });
+$('sTrail').addEventListener('change', () => { S.trail = $('sTrail').checked; renderCalc(); saveSettings(); });
+
+$('fromCalc').onclick = () => {
+  const c = calc();
+  $('jCoin').value = $('cCoin').value.toUpperCase(); $('jEntry').value = $('cEntry').value; $('jStop').value = $('cStop').value;
+  if (c.qty > 0) $('jQty').value = +c.qty.toPrecision(4);
+  jSide = calcSide; seg('jLong', 'jShort', calcSide > 0);
+  $('jExit').focus();
+};
+
+$('tradeForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const t = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), created: new Date().toISOString(),
+    date: $('jDate').value, coin: $('jCoin').value.trim().toUpperCase().slice(0, 20), side: jSide, style: jStyle,
+    entry: num($('jEntry').value), stop: num($('jStop').value), exit: num($('jExit').value),
+    pnl: num($('jPnl').value), qty: num($('jQty').value), setup: $('jSetup').value.trim().slice(0, 40), note: $('jNote').value.trim().slice(0, 500)
+  };
+  if ((t.side > 0 && t.stop >= t.entry) || (t.side < 0 && t.stop <= t.entry)) { $('formMsg').textContent = 'Stoppen ligger på fel sida om ingången för den riktningen.'; return; }
+  if (Number.isFinite(t.pnl) && !(t.qty > 0)) { $('formMsg').textContent = 'Ange storlek när du anger resultat, annars räknas R från priserna.'; return; }
+  for (const k of ['pnl', 'qty']) if (!Number.isFinite(t[k])) t[k] = null;
+  try { await addTrade(t); } catch (e) { return; }
+  $('formMsg').textContent = `Sparad: ${t.coin} ${tradeR(t).toFixed(2).replace('.', ',')} R`;
+  for (const id of ['jEntry', 'jStop', 'jExit', 'jPnl', 'jQty', 'jNote']) $(id).value = '';
+});
+
+let pendingDel = null;
+$('tbl').addEventListener('click', e => {
+  const b = e.target.closest('.del'); if (!b) return;
+  if (pendingDel === b.dataset.id) { pendingDel = null; removeTrade(b.dataset.id); return; }
+  document.querySelectorAll('.del.confirm').forEach(x => { x.classList.remove('confirm'); x.textContent = 'Ta bort'; });
+  pendingDel = b.dataset.id; b.classList.add('confirm'); b.textContent = 'Säker?';
+});
+
+$('jDate').value = today();
+const ro = new ResizeObserver(() => { renderCalc(); renderJournal(); });
+ro.observe(document.body);
+boot();
+}
+</script>
