@@ -1,0 +1,49 @@
+# Copy to config.yaml and edit.  All fractions: 0.05 = 5 %.
+
+exchange:
+  id: bybit
+  symbol: BTC/USDT:USDT      # USDT perpetual
+  timeframe: 1h
+  testnet: true              # false = real account (also needs ALLOW_REAL_MONEY=yes)
+
+initial_equity: 10000        # paper/backtest balance; live mode reads the real balance
+
+strategy:
+  ema_fast: 50
+  ema_slow: 200
+  entry_lookback: 55
+  exit_lookback: 20
+  atr_period: 14
+  atr_stop_mult: 3.0
+  allow_short: true
+  vol_window: 48
+  vol_baseline: 1000
+  crisis_vol_mult: 2.5
+
+# The BOT's own limits. Must be stricter than the firm's rules below, the config
+# check refuses to start otherwise. Keep ~40% headroom: price can gap past stops.
+risk:
+  risk_per_trade: 0.005
+  max_position_frac: 2.0     # max effective leverage
+  max_daily_loss: 0.02
+  max_drawdown: 0.06
+  trailing_drawdown: false   # must be true if the firm's drawdown trails
+  profit_target: null        # e.g. 0.10 in a challenge: stop once passed
+  kill_switch_file: STOP     # `touch STOP` flattens and halts the bot
+  day_reset_hour_utc: 0      # set to the firm's daily reset time (in UTC)
+
+# The PROP FIRM's rules. Copy them from the firm's CURRENT terms; these defaults
+# are placeholders, not any specific firm's numbers.
+prop:
+  enabled: true
+  daily_loss_limit: 0.05
+  max_drawdown: 0.10
+  trailing_drawdown: false
+  profit_target: 0.10
+  max_days: 30               # null = no time limit
+  min_trading_days: 0
+  max_risk_per_trade: 0.03   # null if the firm has no such rule
+
+costs:
+  taker_fee: 0.00055         # check your account's fee tier
+  slippage: 0.0005
