@@ -136,3 +136,21 @@ Metod: `scripts/prop_lottery.py`, körning: `prop_lottery_output.txt`.
 
 Bäst: 2,5 % risk, stopp 3 % från ingången, 1:3. Litet plus i snitt, men stor spridning (två
 av tre försök förlorar avgiften). Beror på att firman betalar ut utan extra villkor.
+
+---
+
+# Mynt mot mynt på Hyperliquid, topp 20 efter volym (körd 2026-12-03)
+
+Varje vecka: köp de starkaste och blanka de svagaste mynten (eller tvärtom efter funding).
+94 olika mynt över tiden, inga överlevnadsfel. Körning: `xs_research_output.txt`.
+
+| Signal | Utveckling 2023–2025 | Holdout-året |
+|---|---|---|
+| Momentum 7 dagar | −23 %/år | +7 % |
+| Momentum 28 dagar | +14 %/år (Sharpe 0,53) | **−15 %** |
+| Funding 7 dagar (inkassera funding) | −26 %/år | −25 % |
+
+- **Ingenting klarade kraven.** 28-dagarsmomentum klarade utvecklingsperioden precis, men
+  förlorade på holdout-året.
+- Fundingstrategin tjänade 10–15 % per år i funding men förlorade 28–31 % på priset: mynten
+  med hög funding fortsatte uppåt.

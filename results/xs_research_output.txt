@@ -1,0 +1,33 @@
+Universe: top 20 of 235 Hyperliquid perps by 30d volume, 94 distinct coins used over time
+Development 2023-07-17 -> 2025-12-03, holdout -> 2026-12-03
+
+signal costs  period    ann.ret  sharpe  maxDD |   price  funding   costs | long leg short leg
+mom7   base   dev        -23.3%   -0.49  62.3% |   -3.9%    -2.5%   12.6% |    17.5%    -21.4%
+mom7   base   holdout      7.1%    0.38  24.6% |   28.2%    -4.7%   11.8% |    -4.4%     32.5%
+mom7   stress dev        -32.4%   -0.82  69.0% |   -3.9%    -2.5%   25.3% |    17.5%    -21.4%
+mom7   stress holdout     -4.8%   -0.00  28.1% |   28.2%    -4.7%   23.6% |    -4.4%     32.5%
+mom28  base   dev         13.9%    0.53  28.0% |   32.1%    -4.5%    7.1% |    36.6%     -4.6%
+mom28  base   holdout    -14.6%   -0.28  28.0% |   -2.1%    -0.7%    7.0% |    -9.1%      7.0%
+mom28  stress dev          6.1%    0.35  31.4% |   32.1%    -4.5%   14.2% |    36.6%     -4.6%
+mom28  stress holdout    -20.4%   -0.48  28.6% |   -2.1%    -0.7%   13.9% |    -9.1%      7.0%
+fund7  base   dev        -25.9%   -0.68  63.7% |  -31.1%    15.0%    7.8% |     0.1%    -31.2%
+fund7  base   holdout    -25.3%   -0.97  36.2% |  -27.9%    10.5%    8.3% |   -39.7%     11.8%
+fund7  stress dev        -31.5%   -0.90  66.9% |  -31.1%    15.0%   15.6% |     0.1%    -31.2%
+fund7  stress holdout    -31.2%   -1.28  40.2% |  -27.9%    10.5%   16.5% |   -39.7%     11.8%
+  benchmark EW universe (long only)  dev         -2.6% sharpe  0.37 maxDD 73.0%
+  benchmark EW universe (long only)  holdout    -41.3% sharpe -0.47 maxDD 46.7%
+  benchmark BTC buy & hold           dev         59.0% sharpe  1.22 maxDD 32.1%
+  benchmark BTC buy & hold           holdout    -42.7% sharpe -1.02 maxDD 46.2%
+
+VERDICT (works = dev Sharpe >= 0.5 AND holdout Sharpe > 0, base costs)
+  mom7   dev -0.49  holdout  0.38  -> no
+  mom28  dev  0.53  holdout -0.28  -> no
+  fund7  dev -0.68  holdout -0.97  -> no
+
+Per calendar year (base costs):
+     mom7_base mom28_base fund7_base
+date                                
+2023    -13.1%      -4.2%      -6.5%
+2024    -35.3%      -1.1%     -40.5%
+2025     -6.4%     +36.7%     -13.2%
+2026     +8.2%     -10.0%     -24.5%
