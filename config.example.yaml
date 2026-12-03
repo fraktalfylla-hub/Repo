@@ -5,6 +5,9 @@ exchange:
   symbol: BTC/USDT:USDT      # USDT perpetual
   timeframe: 1h
   testnet: true              # false = real account (also needs ALLOW_REAL_MONEY=yes)
+  # Optional: fetch PRICES from another exchange (e.g. where Bybit is geo-blocked).
+  # data_id: coinbaseexchange
+  # data_symbol: BTC/USD
 
 initial_equity: 10000        # paper/backtest balance; live mode reads the real balance
 

@@ -17,7 +17,7 @@ COLUMNS = ["open", "high", "low", "close", "volume"]
 def make_exchange(cfg: ExchangeConfig, authenticated: bool = False, testnet: bool | None = None):
     import ccxt
 
-    params = {"enableRateLimit": True, "options": {"defaultType": "swap"}}
+    params = {"enableRateLimit": True, "requests_trust_env": True, "options": {"defaultType": "swap"}}
     if authenticated:
         key, secret = os.environ.get("BYBIT_API_KEY"), os.environ.get("BYBIT_API_SECRET")
         if not key or not secret:
@@ -29,12 +29,22 @@ def make_exchange(cfg: ExchangeConfig, authenticated: bool = False, testnet: boo
     return ex
 
 
-def fetch_ohlcv(ex, symbol: str, timeframe: str, since_ms: int, until_ms: int | None = None) -> pd.DataFrame:
+def make_data_exchange(cfg: ExchangeConfig):
+    """Public mainnet exchange used for prices, plus the symbol to use on it."""
+    if cfg.data_id and cfg.data_id != cfg.id:
+        import ccxt
+        return getattr(ccxt, cfg.data_id)({"enableRateLimit": True, "requests_trust_env": True}), cfg.data_symbol or cfg.symbol
+    return make_exchange(cfg, testnet=False), cfg.symbol
+
+
+def fetch_ohlcv(ex, symbol: str, timeframe: str, since_ms: int, until_ms: int | None = None,
+                limit: int | None = None) -> pd.DataFrame:
     step = timeframe_seconds(timeframe) * 1000
     until_ms = until_ms or ex.milliseconds()
+    limit = limit or (300 if ex.id.startswith("coinbase") else 1000)
     out, cursor = [], since_ms
     while cursor < until_ms:
-        batch = ex.fetch_ohlcv(symbol, timeframe, since=cursor, limit=1000)
+        batch = ex.fetch_ohlcv(symbol, timeframe, since=cursor, limit=limit)
         if not batch:
             break
         out.extend(batch)
@@ -53,8 +63,10 @@ def drop_unclosed(df: pd.DataFrame, timeframe: str, now: pd.Timestamp | None = N
 
 
 def cache_path(cfg: Config) -> Path:
-    sym = cfg.exchange.symbol.replace("/", "").replace(":", "_")
-    return Path(cfg.data_dir) / f"{cfg.exchange.id}_{sym}_{cfg.exchange.timeframe}.csv"
+    ex_id = cfg.exchange.data_id or cfg.exchange.id
+    symbol = (cfg.exchange.data_symbol if cfg.exchange.data_id else None) or cfg.exchange.symbol
+    sym = symbol.replace("/", "").replace(":", "_")
+    return Path(cfg.data_dir) / f"{ex_id}_{sym}_{cfg.exchange.timeframe}.csv"
 
 
 def load_history(cfg: Config, days: int, refresh: bool = True) -> pd.DataFrame:
@@ -62,11 +74,11 @@ def load_history(cfg: Config, days: int, refresh: bool = True) -> pd.DataFrame:
     path = cache_path(cfg)
     cached = load_csv(path) if path.exists() else None
     if refresh:
-        ex = make_exchange(cfg.exchange, testnet=False)
+        ex, symbol = make_data_exchange(cfg.exchange)
         since = int((time.time() - days * 86400) * 1000)
         if cached is not None and len(cached) and cached.index[0].value // 10**6 <= since:
             since = int(cached.index[-1].value // 10**6)
-        fresh = fetch_ohlcv(ex, cfg.exchange.symbol, cfg.exchange.timeframe, since)
+        fresh = fetch_ohlcv(ex, symbol, cfg.exchange.timeframe, since)
         cached = fresh if cached is None else pd.concat([cached, fresh])
         cached = drop_unclosed(cached[~cached.index.duplicated(keep="last")].sort_index(),
                                cfg.exchange.timeframe)

@@ -13,6 +13,8 @@ class ExchangeConfig:
     symbol: str = "BTC/USDT:USDT"   # USDT-margined perpetual
     timeframe: str = "1h"
     testnet: bool = True            # trading account on testnet (data always from mainnet)
+    data_id: str | None = None      # optional other exchange for price data (e.g. coinbaseexchange)
+    data_symbol: str | None = None  # symbol on that exchange (e.g. BTC/USD)
 
 
 @dataclass

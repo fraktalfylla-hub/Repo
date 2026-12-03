@@ -21,7 +21,7 @@ import pandas as pd
 
 from .backtest import timeframe_seconds
 from .config import Config
-from .data import drop_unclosed, fetch_ohlcv, make_exchange
+from .data import drop_unclosed, fetch_ohlcv, make_data_exchange
 from .features import add_features
 from .risk import RiskEngine
 from .strategy import ENTER_LONG, ENTER_SHORT, EXIT, decide, trail_stop
@@ -139,7 +139,7 @@ class Runner:
         self.log_dir.mkdir(parents=True, exist_ok=True)
         self.state_path = self.log_dir / f"state_{mode}.json"
         self.events_path = self.log_dir / f"events_{mode}.jsonl"
-        self.data_ex = make_exchange(cfg.exchange, testnet=False)   # real prices for signals
+        self.data_ex, self.data_symbol = make_data_exchange(cfg.exchange)  # real prices for signals
         self.broker = PaperBroker(cfg) if mode == "paper" else BybitBroker(cfg)
         self.risk = RiskEngine(cfg.risk, cfg.initial_equity, base_dir=self.base)
         self.last_bar = None
@@ -174,7 +174,7 @@ class Runner:
     # -- one poll
     def poll(self):
         now = pd.Timestamp.now(tz="UTC")
-        price = float(self.data_ex.fetch_ticker(self.cfg.exchange.symbol)["last"])
+        price = float(self.data_ex.fetch_ticker(self.data_symbol)["last"])
         pos = self.broker.position()
 
         if pos != 0 and self.broker.stop_hit(price):
@@ -197,7 +197,7 @@ class Runner:
         tf = self.cfg.exchange.timeframe
         need = self.cfg.strategy.vol_baseline + self.cfg.strategy.vol_window + 50
         since = int((now - pd.Timedelta(seconds=timeframe_seconds(tf) * need)).value // 10**6)
-        bars = drop_unclosed(fetch_ohlcv(self.data_ex, self.cfg.exchange.symbol, tf, since), tf, now)
+        bars = drop_unclosed(fetch_ohlcv(self.data_ex, self.data_symbol, tf, since), tf, now)
         if bars.empty or (self.last_bar is not None and bars.index[-1] <= self.last_bar):
             return
         self.last_bar = bars.index[-1]

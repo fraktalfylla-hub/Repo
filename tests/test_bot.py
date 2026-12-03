@@ -226,6 +226,8 @@ class FakeExchange:
         rows = [[m, *r] for m, r in zip(ms, sub.to_numpy().tolist()) if m >= since]
         return rows[:limit]
 
+    id = "fake"
+
     def milliseconds(self):
         return int(self.now().value // 10**6)
 
@@ -233,7 +235,7 @@ class FakeExchange:
 def test_paper_runner(tmp_path, monkeypatch, df):
     import bot.live as live
     fake = FakeExchange(df)
-    monkeypatch.setattr(live, "make_exchange", lambda *a, **k: fake)
+    monkeypatch.setattr(live, "make_data_exchange", lambda *a, **k: (fake, "BTC/USDT:USDT"))
     monkeypatch.setattr(live.pd.Timestamp, "now", classmethod(lambda cls, tz=None: fake.now()))
     cfg = Config()
     runner = live.Runner(cfg, "paper", base_dir=tmp_path)
