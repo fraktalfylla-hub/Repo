@@ -75,3 +75,22 @@ ingenting optimerades. Allt stängs samma dag. Long och short. Fullständig kör
 - VWAP-reversion var negativ redan före avgifter: priset fortsatte oftare än det vände.
 - HyroTrader-provperioden: 0–3 % klarade, oavsett strategi och risk. Högre risk gav bara fler
   underkända.
+
+---
+
+# Nivåer: studsar eller bryter priset? (körd 2026-12-03)
+
+15-minutersdata BTC/ETH 2020–2026. Nivåer: gårdagens högsta/lägsta, förra veckans
+högsta/lägsta och runda tal (BTC per 5 000, ETH per 250). Vid första beröringen mäts två
+motsatta 1:1-affärer: studs (limit vid nivån, mot rörelsen) och utbrott (med rörelsen).
+Fullständig körning: `level_research_output.txt`, metod: `scripts/level_research.py`.
+
+Den första körningen hade ett mätfel: på beröringsljuset räknades priser som kan ha hänt
+*före* beröringen. Det är rättat, och inga handelsregler ändrades.
+
+- **Studs fungerar inte:** 29–47 % träff mot ~50 % för slumpen. Priset går oftare igenom
+  nivån än vänder där, och det gäller trots den låga maker-avgiften.
+- **Utbrott har en liten övervikt:** 50–60 % träff, men avgifterna (0,1–0,3 R per affär)
+  äter upp den. Ingen variant klarade kraven.
+- Bästa kandidat: ETH förra veckans högsta/lägsta, utbrott, 1 %: +0,05 R (t 0,7) och
+  +0,15 R på holdout, men bara 45 affärer det året. Inte signifikant, men värd att bevaka.
