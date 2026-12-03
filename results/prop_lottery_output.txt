@@ -1,0 +1,14 @@
+Zero-edge simulation on real BTC 1h prices, $5K, 80 % split, static max loss.
+
+plan        risk  R:R  stop payout at | P(pass) theory | E[payouts] | value/attempt
+Nybörjare   2.5%    2    2%        5% |   31.7%  37.5% |       203$ |        +19.2$
+Nybörjare   2.5%    3    3%        5% |   32.4%  37.5% |       221$ |        +26.8$
+Nybörjare   1.5%    2    2%        3% |   28.9%  37.5% |       178$ |         +6.6$
+Mellan      2.5%    2    2%        5% |   24.1%  29.4% |       162$ |         +6.1$
+Mellan      2.5%    3    3%        5% |   24.5%  29.4% |       178$ |        +10.8$
+Mellan      1.5%    2    2%        3% |   21.7%  29.4% |       162$ |         +2.1$
+Avancerad   2.5%    2    2%        5% |   21.6%  25.0% |        98$ |         +1.1$
+Avancerad   2.5%    3    3%        5% |   21.3%  25.0% |       105$ |         +2.3$
+Avancerad   1.5%    2    2%        3% |   19.5%  25.0% |       102$ |         -0.1$
+
+Upper bound for E[payouts] without edge: split x max loss x size (Nybörjare 240$, Mellan 200$, Avancerad 120$)

@@ -119,3 +119,20 @@ gå emot den (samma regler) och drift (long 24 h före beskedet). Fullständig k
   inte rörligare alls.
 - Urvalet är litet (8 möten per år), så bara en stor effekt hade kunnat synas.
 - KPI och jobbrapporten (USA) är inte testade: BLS spärrar automatiska nedladdningar.
+
+---
+
+# Kraken prop (Breakout) $5K som lotteri, utan fördel (körd 2026-12-03)
+
+Slumpmässig riktning (ingen fördel), verkliga BTC-timpriser, avgifter, fast maxförlust, 3 %
+daglig gräns räknad på dagens startsaldo, 80 % vinstdelning, uttag vid +5 %.
+Metod: `scripts/prop_lottery.py`, körning: `prop_lottery_output.txt`.
+
+| Plan (avgift) | Chans att klara | Snitt ut per finansierat konto | Snitt per köpt försök |
+|---|---|---|---|
+| Nybörjare (45 $) | 32 % | 220 $ | **+27 $** |
+| Mellan (33 $) | 25 % | 178 $ | +11 $ |
+| Avancerad (20 $) | 21 % | 105 $ | +2 $ |
+
+Bäst: 2,5 % risk, stopp 3 % från ingången, 1:3. Litet plus i snitt, men stor spridning (två
+av tre försök förlorar avgiften). Beror på att firman betalar ut utan extra villkor.
