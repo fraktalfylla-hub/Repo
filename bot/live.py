@@ -248,6 +248,7 @@ class Runner:
 
 
 def check_real_money_guard(cfg: Config, mode: str) -> None:
-    if mode == "exchange" and not cfg.exchange.testnet and os.environ.get("ALLOW_REAL_MONEY") != "yes":
+    if (mode == "exchange" and not cfg.exchange.testnet and not cfg.exchange.demo
+            and os.environ.get("ALLOW_REAL_MONEY") != "yes"):
         raise SystemExit("Refusing to trade a real account. Set ALLOW_REAL_MONEY=yes once you have "
                          "run it on testnet and read the prop firm's rules on automated trading.")

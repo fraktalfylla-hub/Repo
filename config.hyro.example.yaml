@@ -7,7 +7,8 @@ exchange:
   id: bybit
   symbol: BTC/USDT:USDT
   timeframe: 1h
-  testnet: false             # Hyro's account is a real Bybit account (needs ALLOW_REAL_MONEY=yes)
+  testnet: false
+  demo: true                 # Hyro challenges run on Bybit "Demo Trading": create the API key THERE
 
 initial_equity: 5000
 

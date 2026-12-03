@@ -25,7 +25,8 @@ def _stop_of(broker: BybitBroker) -> float | None:
 
 def run_check(cfg: Config, test_trade: bool) -> None:
     sym = cfg.exchange.symbol
-    print(f"Börs: {cfg.exchange.id}  symbol: {sym}  testnet: {cfg.exchange.testnet}\n")
+    env = "DEMO" if cfg.exchange.demo else "TESTNET" if cfg.exchange.testnet else "RIKTIGT KONTO"
+    print(f"Börs: {cfg.exchange.id}  symbol: {sym}  miljö: {env}\n")
 
     broker = BybitBroker(cfg)
     _line(True, "API-nyckeln accepterades och marknaderna laddades")

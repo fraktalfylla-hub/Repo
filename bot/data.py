@@ -24,7 +24,9 @@ def make_exchange(cfg: ExchangeConfig, authenticated: bool = False, testnet: boo
             raise RuntimeError("Set BYBIT_API_KEY and BYBIT_API_SECRET in the environment")
         params.update(apiKey=key, secret=secret)
     ex = getattr(ccxt, cfg.id)(params)
-    if cfg.testnet if testnet is None else testnet:
+    if authenticated and cfg.demo:
+        ex.enable_demo_trading(True)          # api-demo.bybit.com: demo account, real prices
+    elif cfg.testnet if testnet is None else testnet:
         ex.set_sandbox_mode(True)
     return ex
 
