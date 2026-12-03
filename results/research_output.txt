@@ -1,0 +1,44 @@
+
+DEVELOPMENT PERIOD (walk-forward OOS, before holdout). Pass = Sharpe>=0.5, return>0, >=50% folds positive
+
+strategy  coin tf   sharpe   return   maxDD pos.folds trades B&H shp  pass
+breakout  BTC  4h     1.25    26.4%    4.1%       60%    121    0.66  YES
+tsmom     ETH  4h     0.86    16.5%    5.1%       67%    348    0.40  YES
+tsmom     BTC  4h     0.81    16.5%    7.2%       73%    353    0.71  YES
+tsmom     BTC  1d     0.81     6.5%    2.6%       73%     97    0.67  YES
+breakout  SOL  1d     0.49     3.4%    3.2%       50%     27    1.31  
+tsmom     ETH  1h     0.46    12.4%    9.4%       67%    765    0.41  
+breakout  BTC  1d     0.33     1.8%    1.9%       46%     21    1.12  
+tsmom     SOL  1h     0.32     7.1%   11.0%       62%    762    0.95  
+tsmom     SOL  1d     0.28     1.8%    3.0%       54%    107    0.91  
+tsmom     SOL  4h     0.27     3.8%    8.6%       54%    334    0.95  
+tsmom     ETH  1d     0.26     1.7%    4.7%       47%    112    0.38  
+breakout  ETH  1h     0.20     5.0%   11.7%       50%    402    0.28  
+breakout  SOL  4h     0.12     1.3%    5.3%       31%    106    0.92  
+breakout  ETH  1d     0.08     0.3%    2.1%       38%     18    0.76  
+breakout  SOL  1h     0.07     0.9%   13.8%       50%    378    0.88  
+breakout  ETH  4h     0.03     0.2%    5.7%       47%     97    0.32  
+meanrev   SOL  1h     0.02     0.1%    5.2%       57%    175    0.97  
+tsmom     BTC  1h    -0.05    -2.3%   13.5%       60%    729    0.70  
+meanrev   SOL  4h    -0.16    -0.7%    2.7%       38%     64    0.92  
+meanrev   BTC  4h    -0.18    -1.1%    3.8%       33%     95    0.66  
+meanrev   BTC  1d    -0.24    -0.8%    2.3%       46%     27    1.12  
+meanrev   ETH  1d    -0.35    -0.8%    1.4%       15%     17    0.76  
+breakout  BTC  1h    -0.45   -10.8%   15.5%       56%    333    0.59  
+meanrev   ETH  4h    -0.51    -2.6%    4.5%       33%     73    0.32  
+meanrev   ETH  1h    -0.54    -4.9%    8.3%       56%    145    0.28  
+meanrev   BTC  1h    -0.71    -7.8%   10.0%       44%    202    0.59  
+meanrev   SOL  1d    -0.77    -1.2%    1.7%       33%     17    1.31  
+
+HOLDOUT YEAR (from 2025-12-03): only candidates that passed
+
+  breakout  BTC  4h  taker  sharpe -0.26  return   -0.9%  maxDD   6.2%   | buy&hold  -40.9% (sharpe -1.00)
+  tsmom     BTC  4h  taker  sharpe -0.31  return   -1.5%  maxDD   6.5%   | buy&hold  -40.9% (sharpe -1.00)
+  tsmom     ETH  4h  taker  sharpe -0.25  return   -1.3%  maxDD   5.8%   | buy&hold  -47.9% (sharpe -0.85)
+  tsmom     BTC  1d  taker  sharpe -0.61  return   -1.0%  maxDD   2.8%   | buy&hold  -35.5% (sharpe -0.79)
+  breakout  BTC  4h  maker  sharpe -0.00  return   -0.1%  maxDD   5.8%   | buy&hold  -40.9% (sharpe -1.00)
+  tsmom     BTC  4h  maker  sharpe -0.92  return   -4.3%  maxDD   6.7%   | buy&hold  -40.9% (sharpe -1.00)
+  tsmom     ETH  4h  maker  sharpe  0.65  return    3.0%  maxDD   5.2%   | buy&hold  -47.9% (sharpe -0.85)
+  tsmom     BTC  1d  maker  sharpe -0.50  return   -0.9%  maxDD   2.7%   | buy&hold  -35.5% (sharpe -0.79)
+
+[exited with code 0]

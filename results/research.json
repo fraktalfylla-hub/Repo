@@ -1,0 +1,585 @@
+[
+  {
+    "strategy": "breakout",
+    "coin": "BTC",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.4506956219161211,
+      "return": -0.10815913848388703,
+      "max_dd": 0.15530439857824108,
+      "pos_folds": 0.5625,
+      "trades": 333,
+      "buy_hold_sharpe": 0.5914948932107021
+    },
+    "passed": false,
+    "dev_start": "2021-12-14 19:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "ETH",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.19980611541555945,
+      "return": 0.04955910033656474,
+      "max_dd": 0.11690791212322926,
+      "pos_folds": 0.5,
+      "trades": 402,
+      "buy_hold_sharpe": 0.276508859493595
+    },
+    "passed": false,
+    "dev_start": "2021-12-14 19:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "SOL",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.07288753726150582,
+      "return": 0.009263402143649957,
+      "max_dd": 0.13815210235693376,
+      "pos_folds": 0.5,
+      "trades": 378,
+      "buy_hold_sharpe": 0.8808367278756153
+    },
+    "passed": false,
+    "dev_start": "2022-06-10 23:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "BTC",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.7134869499940584,
+      "return": -0.07805998941190395,
+      "max_dd": 0.10032629263866721,
+      "pos_folds": 0.4375,
+      "trades": 202,
+      "buy_hold_sharpe": 0.5914948932107021
+    },
+    "passed": false,
+    "dev_start": "2021-12-14 19:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "ETH",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.536751419418328,
+      "return": -0.04945038613396424,
+      "max_dd": 0.08305962570844838,
+      "pos_folds": 0.5625,
+      "trades": 145,
+      "buy_hold_sharpe": 0.276508859493595
+    },
+    "passed": false,
+    "dev_start": "2021-12-14 19:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "SOL",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.019900597606638287,
+      "return": 0.000517022599590744,
+      "max_dd": 0.0522705963634168,
+      "pos_folds": 0.5714285714285714,
+      "trades": 175,
+      "buy_hold_sharpe": 0.9709995403242
+    },
+    "passed": false,
+    "dev_start": "2022-06-14 00:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "BTC",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.05371984280390711,
+      "return": -0.023459678005999574,
+      "max_dd": 0.13523124941020714,
+      "pos_folds": 0.6,
+      "trades": 729,
+      "buy_hold_sharpe": 0.7025046550425229
+    },
+    "passed": false,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "ETH",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.45861027159201656,
+      "return": 0.12370637981071475,
+      "max_dd": 0.09426342283859857,
+      "pos_folds": 0.6666666666666666,
+      "trades": 765,
+      "buy_hold_sharpe": 0.4092289641260348
+    },
+    "passed": false,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "SOL",
+    "tf": "1h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.32216065071351785,
+      "return": 0.07125660829622626,
+      "max_dd": 0.11002154311974666,
+      "pos_folds": 0.6153846153846154,
+      "trades": 762,
+      "buy_hold_sharpe": 0.9507720363688213
+    },
+    "passed": false,
+    "dev_start": "2022-08-30 00:00:00+00:00",
+    "holdout_start": "2025-12-03 18:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "BTC",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 1.2467135243780003,
+      "return": 0.2644561759908606,
+      "max_dd": 0.0413673067136332,
+      "pos_folds": 0.6,
+      "trades": 121,
+      "buy_hold_sharpe": 0.6565262006727708
+    },
+    "passed": true,
+    "dev_start": "2022-01-07 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.26095283861986546,
+      "return": -0.009347275084655604,
+      "max_dd": 0.061916946318550714,
+      "buy_hold_return": -0.40901548561819356,
+      "buy_hold_sharpe": -1.0005297449103898
+    }
+  },
+  {
+    "strategy": "breakout",
+    "coin": "ETH",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.03493820297388382,
+      "return": 0.002384867252016587,
+      "max_dd": 0.05741660565409057,
+      "pos_folds": 0.4666666666666667,
+      "trades": 97,
+      "buy_hold_sharpe": 0.32232160029285195
+    },
+    "passed": false,
+    "dev_start": "2022-01-07 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "SOL",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.1162952164352472,
+      "return": 0.01285424699272153,
+      "max_dd": 0.05324439288748695,
+      "pos_folds": 0.3076923076923077,
+      "trades": 106,
+      "buy_hold_sharpe": 0.9245869493647724
+    },
+    "passed": false,
+    "dev_start": "2022-07-04 04:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "BTC",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.1844892080040507,
+      "return": -0.011060248230884362,
+      "max_dd": 0.03775555101174266,
+      "pos_folds": 0.3333333333333333,
+      "trades": 95,
+      "buy_hold_sharpe": 0.6565262006727708
+    },
+    "passed": false,
+    "dev_start": "2022-01-07 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "ETH",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.5059107655572531,
+      "return": -0.026369878670293057,
+      "max_dd": 0.04497795216280154,
+      "pos_folds": 0.3333333333333333,
+      "trades": 73,
+      "buy_hold_sharpe": 0.32232160029285195
+    },
+    "passed": false,
+    "dev_start": "2022-01-07 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "SOL",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.16313207600688312,
+      "return": -0.007135334937995341,
+      "max_dd": 0.026913298973883837,
+      "pos_folds": 0.38461538461538464,
+      "trades": 64,
+      "buy_hold_sharpe": 0.9245869493647724
+    },
+    "passed": false,
+    "dev_start": "2022-07-04 04:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "BTC",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.8118819636486,
+      "return": 0.1646599816971419,
+      "max_dd": 0.07185445534538781,
+      "pos_folds": 0.7333333333333333,
+      "trades": 353,
+      "buy_hold_sharpe": 0.7109401109818329
+    },
+    "passed": true,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.3109116157647613,
+      "return": -0.015414569497938846,
+      "max_dd": 0.064801836928151,
+      "buy_hold_return": -0.40901548561819356,
+      "buy_hold_sharpe": -1.0005297449103898
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "ETH",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.8551805834239741,
+      "return": 0.16452128303220226,
+      "max_dd": 0.051189931225679275,
+      "pos_folds": 0.6666666666666666,
+      "trades": 348,
+      "buy_hold_sharpe": 0.39883645688399594
+    },
+    "passed": true,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.2476705533878524,
+      "return": -0.012685734644707347,
+      "max_dd": 0.05752654422335157,
+      "buy_hold_return": -0.4788287121015806,
+      "buy_hold_sharpe": -0.8546342176036037
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "SOL",
+    "tf": "4h",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.2688091594366475,
+      "return": 0.03771896104686179,
+      "max_dd": 0.08582543912643448,
+      "pos_folds": 0.5384615384615384,
+      "trades": 334,
+      "buy_hold_sharpe": 0.9506640026095151
+    },
+    "passed": false,
+    "dev_start": "2022-08-30 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "BTC",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.3276131460568526,
+      "return": 0.0175986532046164,
+      "max_dd": 0.019345089084338518,
+      "pos_folds": 0.46153846153846156,
+      "trades": 21,
+      "buy_hold_sharpe": 1.1171096906115219
+    },
+    "passed": false,
+    "dev_start": "2022-06-22 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "ETH",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.0802442991525557,
+      "return": 0.0030888254621479483,
+      "max_dd": 0.020738010566907605,
+      "pos_folds": 0.38461538461538464,
+      "trades": 18,
+      "buy_hold_sharpe": 0.7562039739055968
+    },
+    "passed": false,
+    "dev_start": "2022-06-22 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "SOL",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.4862314382692601,
+      "return": 0.03407914259324052,
+      "max_dd": 0.03240291428402042,
+      "pos_folds": 0.5,
+      "trades": 27,
+      "buy_hold_sharpe": 1.3073330693880771
+    },
+    "passed": false,
+    "dev_start": "2022-12-17 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "BTC",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.2418911567616218,
+      "return": -0.007658089237549737,
+      "max_dd": 0.022737637748340922,
+      "pos_folds": 0.46153846153846156,
+      "trades": 27,
+      "buy_hold_sharpe": 1.1171096906115219
+    },
+    "passed": false,
+    "dev_start": "2022-06-22 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "ETH",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.3529971133273188,
+      "return": -0.0078000886061679875,
+      "max_dd": 0.013866715579187061,
+      "pos_folds": 0.15384615384615385,
+      "trades": 17,
+      "buy_hold_sharpe": 0.7562039739055968
+    },
+    "passed": false,
+    "dev_start": "2022-06-22 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "meanrev",
+    "coin": "SOL",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": -0.7699232269392358,
+      "return": -0.012086428463818466,
+      "max_dd": 0.017097232529782014,
+      "pos_folds": 0.3333333333333333,
+      "trades": 17,
+      "buy_hold_sharpe": 1.3073330693880771
+    },
+    "passed": false,
+    "dev_start": "2022-12-17 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "BTC",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.8079484223639635,
+      "return": 0.06512980415360081,
+      "max_dd": 0.02560915294294064,
+      "pos_folds": 0.7333333333333333,
+      "trades": 97,
+      "buy_hold_sharpe": 0.6656899897009517
+    },
+    "passed": true,
+    "dev_start": "2022-03-14 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.6076773251321561,
+      "return": -0.010270578192317026,
+      "max_dd": 0.028188038926645453,
+      "buy_hold_return": -0.35540634150001016,
+      "buy_hold_sharpe": -0.7855447341730972
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "ETH",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.2636120532057094,
+      "return": 0.017392575018358336,
+      "max_dd": 0.047252382312591656,
+      "pos_folds": 0.4666666666666667,
+      "trades": 112,
+      "buy_hold_sharpe": 0.3762142032418777
+    },
+    "passed": false,
+    "dev_start": "2022-03-14 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "SOL",
+    "tf": "1d",
+    "maker_costs": false,
+    "dev": {
+      "sharpe": 0.2835318788878042,
+      "return": 0.018089968374841447,
+      "max_dd": 0.029718214211094107,
+      "pos_folds": 0.5384615384615384,
+      "trades": 107,
+      "buy_hold_sharpe": 0.909809495517284
+    },
+    "passed": false,
+    "dev_start": "2022-09-08 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00"
+  },
+  {
+    "strategy": "breakout",
+    "coin": "BTC",
+    "tf": "4h",
+    "maker_costs": true,
+    "dev": {
+      "sharpe": 1.5348697036623802,
+      "return": 0.3616500863267269,
+      "max_dd": 0.03849841386624453,
+      "pos_folds": 0.6666666666666666,
+      "trades": 124,
+      "buy_hold_sharpe": 0.6565262006727708
+    },
+    "passed": true,
+    "dev_start": "2022-01-07 00:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.0023666090450421033,
+      "return": -0.0007979827915507443,
+      "max_dd": 0.058411472633491,
+      "buy_hold_return": -0.40901548561819356,
+      "buy_hold_sharpe": -1.0005297449103898
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "BTC",
+    "tf": "4h",
+    "maker_costs": true,
+    "dev": {
+      "sharpe": 1.1289857386645872,
+      "return": 0.24006949213099782,
+      "max_dd": 0.06649913675414232,
+      "pos_folds": 0.7333333333333333,
+      "trades": 353,
+      "buy_hold_sharpe": 0.7109401109818329
+    },
+    "passed": true,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.9161126460569085,
+      "return": -0.04286965185908398,
+      "max_dd": 0.0666159211620706,
+      "buy_hold_return": -0.40901548561819356,
+      "buy_hold_sharpe": -1.0005297449103898
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "ETH",
+    "tf": "4h",
+    "maker_costs": true,
+    "dev": {
+      "sharpe": 1.2136683921512288,
+      "return": 0.25893237338208963,
+      "max_dd": 0.045910908290354935,
+      "pos_folds": 0.7333333333333333,
+      "trades": 365,
+      "buy_hold_sharpe": 0.39883645688399594
+    },
+    "passed": true,
+    "dev_start": "2022-03-04 20:00:00+00:00",
+    "holdout_start": "2025-12-03 12:00:00+00:00",
+    "holdout": {
+      "sharpe": 0.6496380180627405,
+      "return": 0.0297476177224405,
+      "max_dd": 0.052339181368562526,
+      "buy_hold_return": -0.4788287121015806,
+      "buy_hold_sharpe": -0.8546342176036037
+    }
+  },
+  {
+    "strategy": "tsmom",
+    "coin": "BTC",
+    "tf": "1d",
+    "maker_costs": true,
+    "dev": {
+      "sharpe": 0.8803030254640536,
+      "return": 0.07152588583460973,
+      "max_dd": 0.02507423982884105,
+      "pos_folds": 0.7333333333333333,
+      "trades": 97,
+      "buy_hold_sharpe": 0.6656899897009517
+    },
+    "passed": true,
+    "dev_start": "2022-03-14 00:00:00+00:00",
+    "holdout_start": "2025-12-02 00:00:00+00:00",
+    "holdout": {
+      "sharpe": -0.5002033504089123,
+      "return": -0.008516684742168934,
+      "max_dd": 0.026605070128108976,
+      "buy_hold_return": -0.35540634150001016,
+      "buy_hold_sharpe": -0.7855447341730972
+    }
+  }
+]
