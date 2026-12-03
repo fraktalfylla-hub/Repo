@@ -39,7 +39,8 @@ För ett riktigt konto (t.ex. en prop-underkonto): sätt `testnet: false` och
 | Del | Fil | Vad |
 |---|---|---|
 | Features | `bot/features.py` | EMA, ATR, Donchian-kanaler, realiserad volatilitet, regim (trend upp/ner, kris). Bara data fram till och med aktuellt ljus. |
-| Strategi | `bot/strategy.py` | Köp/blanka när priset bryter 55-ljuskanalen i EMA-trendens riktning. Ut på 20-ljuskanalen eller ATR-trailing stop. Inga nya affärer i kris-regim. |
+| Strategier | `bot/strategy.py` | Välj med `strategy.name`. **breakout**: köp/blanka när priset bryter N-ljuskanalen i EMA-trendens riktning, ut på kortare kanal eller ATR-trailing stop. **meanrev**: köp dippar i upptrend (z-score under −2), ut vid medelvärdet, efter max hålltid eller på fast stop. **tsmom**: lång när avkastningen över X dagar är positiv, kort när negativ. Ingen strategi tar nya affärer i kris-regim. |
+| Forskning | `scripts/research.py` | Förregistrerad sökning: 3 strategier × 3 coins × 3 tidsramar med walk-forward och ett orört holdout-år. Se `results/`. |
 | Risk | `bot/risk.py` | Positionsstorlek = 0,5 % av kapitalet i risk till stoppen. Daglig förlustgräns → stänger allt resten av dagen. Max drawdown → stänger allt och stannar för gott. Vinstmål → stannar. Filen `STOP` → stänger allt direkt. |
 | Backtest | `bot/backtest.py` | Beslut på stängning, utförande på nästa öppning, stopp inom ljuset, gap fylls på öppningen, avgift + slippage på varje fill. Mäter även **sämsta equity inne i varje ljus**. |
 | Walk-forward | `bot/walkforward.py` | Väljer parametrar på 180 dagar, testar på nästa 60, rullar framåt. Stor skillnad mellan in-sample och out-of-sample = överanpassning. |

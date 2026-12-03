@@ -31,6 +31,11 @@ def add_features(df: pd.DataFrame, cfg: StrategyConfig) -> pd.DataFrame:
     out["exit_high"] = out["high"].rolling(cfg.exit_lookback).max().shift(1)
     out["exit_low"] = out["low"].rolling(cfg.exit_lookback).min().shift(1)
 
+    ma = out["close"].rolling(cfg.mr_lookback).mean()
+    sd = out["close"].rolling(cfg.mr_lookback).std()
+    out["z"] = (out["close"] - ma) / sd
+    out["mom"] = out["close"] / out["close"].shift(cfg.mom_lookback) - 1
+
     log_ret = np.log(out["close"]).diff()
     out["rvol"] = log_ret.rolling(cfg.vol_window).std()
     out["rvol_base"] = out["rvol"].rolling(cfg.vol_baseline, min_periods=cfg.vol_window * 4).median()

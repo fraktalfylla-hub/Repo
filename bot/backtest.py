@@ -82,6 +82,7 @@ def run_backtest(df: pd.DataFrame, cfg: Config, start: int = 0, end: int | None 
     pos = 0.0
     entry_px = stop = entry_fee = 0.0
     entry_time = None
+    bars_held = 0
     pending: tuple | None = None
     trades: list[Trade] = []
     eq_close = np.empty(len(rows))
@@ -117,6 +118,7 @@ def run_backtest(df: pd.DataFrame, cfg: Config, start: int = 0, end: int | None 
                     entry_fee = qty * px * fee
                     cash -= entry_fee
                     pos, entry_px, stop, entry_time = d * qty, px, s, ts
+                    bars_held = 0
             pending = None
             worst = min(worst, cash + pos * (o - entry_px))
 
@@ -156,7 +158,9 @@ def run_backtest(df: pd.DataFrame, cfg: Config, start: int = 0, end: int | None 
             continue
 
         direction = int(np.sign(pos))
-        dec = decide(row, direction, cfg.strategy)
+        if pos != 0:
+            bars_held += 1
+        dec = decide(row, direction, cfg.strategy, bars_held)
         if dec.action == EXIT:
             pending = ("exit", dec.reason)
         elif dec.action in (ENTER_LONG, ENTER_SHORT):

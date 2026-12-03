@@ -143,6 +143,7 @@ class Runner:
         self.broker = PaperBroker(cfg) if mode == "paper" else BybitBroker(cfg)
         self.risk = RiskEngine(cfg.risk, cfg.initial_equity, base_dir=self.base)
         self.last_bar = None
+        self.bars_held = 0
         self._load_state()
         if mode == "exchange" and self.last_bar is None:
             # anchor the risk engine to the account's real starting equity
@@ -157,10 +158,12 @@ class Runner:
             self.risk.load_dict(s["risk"])
             self.broker.load(s["broker"])
             self.last_bar = pd.Timestamp(s["last_bar"]) if s.get("last_bar") else None
+            self.bars_held = s.get("bars_held", 0)
 
     def _save_state(self):
         s = {"risk": self.risk.to_dict(), "broker": self.broker.state(),
-             "last_bar": self.last_bar.isoformat() if self.last_bar is not None else None}
+             "last_bar": self.last_bar.isoformat() if self.last_bar is not None else None,
+             "bars_held": self.bars_held}
         tmp = self.state_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(s, indent=2))
         tmp.replace(self.state_path)
@@ -204,6 +207,7 @@ class Runner:
         row = add_features(bars, self.cfg.strategy).iloc[-1].to_dict()
         direction = int(np.sign(pos))
 
+        self.bars_held = self.bars_held + 1 if direction != 0 else 0
         if direction != 0:
             new_stop = trail_stop(row, direction, self.broker.stop, self.cfg.strategy)
             if new_stop != self.broker.stop:
@@ -213,7 +217,7 @@ class Runner:
         if risk_reason:
             self.event("bar", close=row["close"], equity=equity, blocked=risk_reason)
             return
-        dec = decide(row, direction, self.cfg.strategy)
+        dec = decide(row, direction, self.cfg.strategy, self.bars_held)
         self.event("bar", close=row["close"], regime=row["regime"], equity=equity,
                    position=pos, decision=dec.action, reason=dec.reason)
         if dec.action == EXIT:
@@ -223,6 +227,7 @@ class Runner:
             d = 1 if dec.action == ENTER_LONG else -1
             qty = self.risk.position_size(equity, row["close"], dec.stop)
             self.broker.open(d, qty, row["close"], dec.stop)
+            self.bars_held = 0
             self.event("enter", direction=d, qty=qty, price=row["close"], stop=dec.stop)
 
     def run(self, poll_seconds: int = 20):

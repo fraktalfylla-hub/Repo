@@ -19,6 +19,7 @@ class ExchangeConfig:
 
 @dataclass
 class StrategyConfig:
+    name: str = "breakout"          # breakout | meanrev | tsmom
     ema_fast: int = 50
     ema_slow: int = 200
     entry_lookback: int = 55        # Donchian breakout window
@@ -29,6 +30,11 @@ class StrategyConfig:
     vol_window: int = 48            # realized-vol window (bars)
     vol_baseline: int = 1000        # bars used for the "normal" vol median
     crisis_vol_mult: float = 2.5    # rvol > mult * baseline -> crisis, no new entries
+    mr_lookback: int = 20           # meanrev: moving average / std window
+    mr_entry_z: float = 2.0         # meanrev: enter beyond this z-score
+    mr_exit_z: float = 0.0          # meanrev: exit when z crosses back to this
+    mr_max_hold: int = 30           # meanrev: max bars in a trade
+    mom_lookback: int = 720         # tsmom: return lookback in bars
 
 
 @dataclass

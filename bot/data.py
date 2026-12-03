@@ -45,8 +45,9 @@ def fetch_ohlcv(ex, symbol: str, timeframe: str, since_ms: int, until_ms: int | 
     out, cursor = [], since_ms
     while cursor < until_ms:
         batch = ex.fetch_ohlcv(symbol, timeframe, since=cursor, limit=limit)
-        if not batch:
-            break
+        if not batch:  # nothing in this window (e.g. before listing): skip ahead
+            cursor += step * limit
+            continue
         out.extend(batch)
         nxt = batch[-1][0] + step
         if nxt <= cursor:
@@ -117,3 +118,14 @@ def synthetic_ohlcv(n: int = 20_000, timeframe: str = "1h", seed: int = 0, start
     idx = pd.date_range(start, periods=n, freq=pd.Timedelta(seconds=timeframe_seconds(timeframe)), tz="UTC")
     return pd.DataFrame({"open": open_, "high": high, "low": low, "close": close,
                          "volume": rng.uniform(100, 1000, n)}, index=idx)
+
+
+def resample_ohlcv(df: pd.DataFrame, timeframe: str) -> pd.DataFrame:
+    """Aggregate candles to a coarser timeframe (UTC-aligned). Drops incomplete buckets."""
+    rule = {"m": "min", "h": "h", "d": "D", "w": "W"}[timeframe[-1]]
+    freq = f"{timeframe[:-1]}{rule}"
+    agg = df.resample(freq, label="left", closed="left").agg(
+        {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+    counts = df["close"].resample(freq, label="left", closed="left").count()
+    full = counts == counts.max()
+    return agg[full].dropna()

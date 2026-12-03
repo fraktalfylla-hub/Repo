@@ -249,3 +249,46 @@ def test_paper_runner(tmp_path, monkeypatch, df):
     again = live.Runner(cfg, "paper", base_dir=tmp_path)
     assert again.broker.state() == runner.broker.state()
     assert again.last_bar == runner.last_bar
+
+
+# ---------------------------------------------------------------- strategies / resampling
+@pytest.mark.parametrize("name", ["breakout", "meanrev", "tsmom"])
+def test_no_lookahead_all_strategies(df, name):
+    cfg = Config()
+    cfg.strategy.name = name
+    cfg.strategy.mom_lookback = 200
+    cut = 4000
+    tampered = df.copy()
+    tampered.iloc[cut:, :4] *= 0.6
+    a, b = run_backtest(df, cfg), run_backtest(tampered, cfg)
+    pd.testing.assert_series_equal(a.equity.iloc[:cut], b.equity.iloc[:cut])
+    assert len(a.trades) > 0
+
+
+def test_meanrev_max_hold_exit():
+    from bot.strategy import EXIT, decide
+    from bot.config import StrategyConfig
+    cfg = StrategyConfig(name="meanrev", mr_max_hold=5)
+    row = {"close": 100.0, "ema_slow": 90.0, "atr": 1.0, "z": -1.0, "regime": "trend_up"}
+    assert decide(row, 1, cfg, bars_held=4).action != EXIT
+    assert decide(row, 1, cfg, bars_held=5).action == EXIT
+    assert decide({**row, "z": 0.1}, 1, cfg, bars_held=1).action == EXIT
+
+
+def test_unknown_strategy_rejected():
+    from bot.strategy import decide
+    from bot.config import StrategyConfig
+    with pytest.raises(ValueError):
+        decide({"regime": "trend_up"}, 0, StrategyConfig(name="nope"))
+
+
+def test_resample_4h():
+    from bot.data import resample_ohlcv
+    d = synthetic_ohlcv(n=49, seed=2)            # 12 full 4h buckets + 1 partial
+    r = resample_ohlcv(d, "4h")
+    assert len(r) == 12
+    first = d.iloc[:4]
+    assert r.iloc[0]["open"] == first["open"].iloc[0]
+    assert r.iloc[0]["high"] == first["high"].max()
+    assert r.iloc[0]["low"] == first["low"].min()
+    assert r.iloc[0]["close"] == first["close"].iloc[-1]

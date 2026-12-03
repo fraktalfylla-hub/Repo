@@ -32,7 +32,9 @@ def walk_forward(df: pd.DataFrame, cfg: Config, train_bars: int, test_bars: int,
             feats_cache[key] = add_features(df, with_strategy_params(cfg, **params).strategy)
         return feats_cache[key]
 
-    warm = max(cfg.strategy.vol_window * 4, cfg.strategy.ema_slow, max(grid.get("entry_lookback", [0])))
+    from .strategy import REQUIRED
+    need = [*REQUIRED[cfg.strategy.name], "rvol_base"]
+    warm = max(int(np.argmax(feats_for(p)[need].notna().all(axis=1).to_numpy())) for p in combos)
     folds, oos_returns = [], []
     s = warm
     while s + train_bars + test_bars <= len(df):
@@ -60,6 +62,7 @@ def walk_forward(df: pd.DataFrame, cfg: Config, train_bars: int, test_bars: int,
     if not folds:
         raise ValueError("Not enough data for one train+test fold")
     r = pd.concat(oos_returns)
+    r = r[~r.index.duplicated()]
     ppy = bars_per_year(cfg.exchange.timeframe)
     curve = (1 + r).cumprod()
     return {
@@ -68,4 +71,5 @@ def walk_forward(df: pd.DataFrame, cfg: Config, train_bars: int, test_bars: int,
         "oos_sharpe": float(r.mean() / r.std() * np.sqrt(ppy)) if r.std() > 0 else 0.0,
         "oos_max_drawdown": float((1 - curve / curve.cummax()).max()),
         "mean_in_sample_sharpe": float(np.nanmean([f["in_sample_sharpe"] for f in folds])),
+        "oos_returns": r,
     }
