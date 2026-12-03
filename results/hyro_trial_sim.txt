@@ -1,0 +1,8 @@
+HyroTrader $5K Trial: +5 % in 7 days, daily -5 % of start, max -10 %, >= 5 trading days, best day <= 40 % of target
+Strategy: breakout 1h on BTC (the live bot), 500 windows Dec 2020 - Dec 2026, fees + slippage
+
+risk/trade   pass  fail day  fail DD  no pass  avg trades  avg return
+      0.5%   0.0%      0.0%     0.0%   100.0%         1.8      -0.03%
+      1.0%   0.0%      0.0%     0.0%   100.0%         1.8      -0.07%
+      1.5%   0.0%      0.0%     0.0%   100.0%         1.8      -0.10%
+      2.0%   0.0%      0.2%     0.0%    99.8%         1.8      -0.20%

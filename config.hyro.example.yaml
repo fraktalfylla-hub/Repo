@@ -31,3 +31,5 @@ prop:
   max_days: 7
   min_trading_days: 5
   max_risk_per_trade: null
+  daily_loss_base: initial   # Hyro: 5 % of the STARTING balance
+  max_day_profit_share: 0.4  # Hyro: no single day > 40 % of the profit target

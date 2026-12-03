@@ -63,6 +63,8 @@ class PropRulesConfig:
     max_days: int | None = 30           # None = unlimited time
     min_trading_days: int = 0
     max_risk_per_trade: float | None = 0.03
+    daily_loss_base: str = "day_start"  # "day_start" or "initial" (limit is a % of the starting balance)
+    max_day_profit_share: float | None = None  # e.g. 0.4: no day may exceed 40 % of the target
 
 
 @dataclass

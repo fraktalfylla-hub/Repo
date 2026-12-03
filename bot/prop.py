@@ -38,21 +38,35 @@ def judge(res: BacktestResult, cfg: Config) -> tuple[str, pd.Timestamp]:
     peak = np.maximum.accumulate(np.concatenate([[init], eq.to_numpy()]))[:-1]
     dd_ref = peak if p.trailing_drawdown else np.full(len(eq), init)
 
-    daily_breach = worst.to_numpy() <= day_start * (1 - p.daily_loss_limit)
+    if p.daily_loss_base == "initial":
+        daily_breach = worst.to_numpy() <= day_start - p.daily_loss_limit * init
+    else:
+        daily_breach = worst.to_numpy() <= day_start * (1 - p.daily_loss_limit)
     dd_breach = worst.to_numpy() <= dd_ref * (1 - p.max_drawdown)
-    target = eq.to_numpy() >= init * (1 + p.profit_target)
+    target_amt = init * p.profit_target
+    eq_np = eq.to_numpy()
 
-    entry_days = sorted({(t.entry_time - pd.Timedelta(hours=cfg.risk.day_reset_hour_utc)).normalize()
-                         for t in res.trades})
+    # A trading day = a day with at least one entry or exit.
+    shift = pd.Timedelta(hours=cfg.risk.day_reset_hour_utc)
+    active_days = sorted({(t - shift).normalize() for tr in res.trades for t in (tr.entry_time, tr.exit_time)})
 
+    best_day = -np.inf
+    prev_day = None
     for i in range(len(eq)):
+        if prev_day is not None and day[i] != prev_day:
+            best_day = max(best_day, eq_np[i - 1] - day_start[i - 1])     # close the previous day
+        prev_day = day[i]
         if dd_breach[i]:
             return "fail_drawdown", eq.index[i]
         if daily_breach[i]:
             return "fail_daily", eq.index[i]
-        if target[i]:
-            traded_days = sum(1 for d in entry_days if d <= day[i])
-            if traded_days >= p.min_trading_days:
+        profit = eq_np[i] - init
+        if profit >= target_amt:
+            traded_days = sum(1 for d in active_days if d <= day[i])
+            best = max(best_day, eq_np[i] - day_start[i])
+            consistent = (p.max_day_profit_share is None
+                          or best <= p.max_day_profit_share * max(target_amt, profit))
+            if traded_days >= p.min_trading_days and consistent:
                 return "pass", eq.index[i]
     return "timeout", eq.index[-1]
 

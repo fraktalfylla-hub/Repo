@@ -323,3 +323,22 @@ def test_make_exchange_demo_routes_private_calls_to_demo(monkeypatch):
     cfg = load_config("config.hyro.example.yaml")
     assert "api-demo" in make_exchange(cfg.exchange, authenticated=True).urls["api"]["private"]
     assert "api-demo" not in make_exchange(cfg.exchange, testnet=False).urls["api"]["public"]
+
+
+def test_judge_consistency_rule_blocks_one_big_day():
+    cfg = Config()
+    cfg.prop.profit_target, cfg.prop.max_day_profit_share = 0.05, 0.4
+    # +5 % in one day (6h bars, 4 per day) -> target hit but one day = 100 % of profit
+    res = _fake_result([10_000, 10_200, 10_400, 10_500, 10_500, 10_500])
+    assert judge(res, cfg)[0] == "timeout"
+    cfg.prop.max_day_profit_share = None
+    assert judge(res, cfg)[0] == "pass"
+
+
+def test_judge_daily_limit_on_initial_balance():
+    cfg = Config()
+    cfg.prop.daily_loss_base = "initial"
+    cfg.prop.profit_target = 0.5
+    # day 1 ends at 12_000; day 2 drops 550 (4.6 % of day start but 5.5 % of initial) -> fail
+    res = _fake_result([11_000, 11_500, 12_000, 12_000, 12_000, 11_450, 11_450, 11_450])
+    assert judge(res, cfg)[0] == "fail_daily"
