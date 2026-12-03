@@ -29,6 +29,10 @@ def _get(url: str, body: dict | None = None, retries: int = 6):
             if e.code != 429 or attempt == retries - 1:
                 raise
             time.sleep(2 ** attempt * 2)
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt == retries - 1:
+                raise
+            time.sleep(2 ** attempt * 2)
 
 
 def hyperliquid(coin: str) -> pd.DataFrame:
