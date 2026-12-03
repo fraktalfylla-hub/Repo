@@ -94,3 +94,28 @@ Den första körningen hade ett mätfel: på beröringsljuset räknades priser s
   äter upp den. Ingen variant klarade kraven.
 - Bästa kandidat: ETH förra veckans högsta/lägsta, utbrott, 1 %: +0,05 R (t 0,7) och
   +0,15 R på holdout, men bara 45 affärer det året. Inte signifikant, men värd att bevaka.
+
+---
+
+# Schemalagda makrohändelser: Fed-räntebesked, FOMC (körd 2026-12-03)
+
+Räntebesked kl. 14:00 New York-tid, datum hämtade från Feds egen kalender (56 möten
+2021–2026, 47 med kursdata). 15-minutersdata BTC/ETH. Tester bestämda i förväg:
+följ första 15-minutersrörelsen efter beskedet (stopp på andra sidan ljuset, ut efter 4 h),
+gå emot den (samma regler) och drift (long 24 h före beskedet). Fullständig körning:
+`event_research_output.txt`, metod: `scripts/event_research.py`.
+
+| | BTC utveckling (39) → holdout (8) | ETH utveckling (39) → holdout (8) |
+|---|---|---|
+| Rörelse första timmen jämfört med vanliga dagar | 2,3x → **0,9x** | 2,4x → **0,8x** |
+| Följ första rörelsen | +0,31 R (t 1,2) → **−0,52 R** | +0,20 R (t 1,0) → **−0,34 R** |
+| Gå emot första rörelsen | −0,54 R (t −3,8) → +0,30 R | −0,37 R (t −2,3) → 0,00 R |
+| Drift 24 h före | +0,18 % → −0,71 % | +0,48 % → −1,00 % |
+
+- **Ingenting klarade kraven.** Det som såg bäst ut 2021–2025 (följ rörelsen) vände på det
+  senaste året.
+- **Räntebeskeden har slutat röra kryptomarknaden.** 2021–2025 var första timmen efter
+  beskedet 2,3 gånger så rörlig som en vanlig dag vid samma klockslag. Det senaste året var den
+  inte rörligare alls.
+- Urvalet är litet (8 möten per år), så bara en stor effekt hade kunnat synas.
+- KPI och jobbrapporten (USA) är inte testade: BLS spärrar automatiska nedladdningar.
