@@ -292,3 +292,34 @@ def test_resample_4h():
     assert r.iloc[0]["high"] == first["high"].max()
     assert r.iloc[0]["low"] == first["low"].min()
     assert r.iloc[0]["close"] == first["close"].iloc[-1]
+
+
+def test_bybit_broker_constructs_with_fake_exchange(monkeypatch):
+    """Catches wiring errors (e.g. missing imports) in the live exchange path."""
+    import bot.live as live
+
+    class FakeCcxt:
+        def load_markets(self):
+            pass
+
+        def market(self, symbol):
+            return {"id": "BTCUSDT", "limits": {"amount": {"min": 0.001}}}
+
+    calls = {}
+
+    def fake_make_exchange(cfg, authenticated=False, testnet=None):
+        calls["auth"] = authenticated
+        return FakeCcxt()
+
+    monkeypatch.setattr(live, "make_exchange", fake_make_exchange)
+    b = live.BybitBroker(Config())
+    assert calls["auth"] is True and b.market["id"] == "BTCUSDT"
+
+
+def test_make_exchange_demo_routes_private_calls_to_demo(monkeypatch):
+    from bot.data import make_exchange
+    monkeypatch.setenv("BYBIT_API_KEY", "k")
+    monkeypatch.setenv("BYBIT_API_SECRET", "s")
+    cfg = load_config("config.hyro.example.yaml")
+    assert "api-demo" in make_exchange(cfg.exchange, authenticated=True).urls["api"]["private"]
+    assert "api-demo" not in make_exchange(cfg.exchange, testnet=False).urls["api"]["public"]

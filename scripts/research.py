@@ -16,7 +16,6 @@ Usage: .venv/bin/python scripts/research.py [--jobs N]
 from __future__ import annotations
 
 import argparse
-import copy
 import itertools
 import json
 import os

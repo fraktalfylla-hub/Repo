@@ -21,7 +21,7 @@ import pandas as pd
 
 from .backtest import timeframe_seconds
 from .config import Config
-from .data import drop_unclosed, fetch_ohlcv, make_data_exchange
+from .data import drop_unclosed, fetch_ohlcv, make_data_exchange, make_exchange
 from .features import add_features
 from .risk import RiskEngine
 from .strategy import ENTER_LONG, ENTER_SHORT, EXIT, decide, trail_stop
