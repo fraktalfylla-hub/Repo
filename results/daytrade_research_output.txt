@@ -1,0 +1,32 @@
+RESULTS PER TRADE (R = risk to the stop; costs included)
+
+strategy coin period   trades   avg R  t-stat  win %  R before costs  costs in R  total R
+orb      BTC  dev        1268   0.030    0.84    44%           0.131       0.101     38.2
+orb      BTC  holdout     243  -0.150   -2.89    37%          -0.053       0.096    -36.4
+asia     BTC  dev        1667  -0.102   -4.52    40%          -0.020       0.082   -170.7
+asia     BTC  holdout     346  -0.041   -0.73    41%           0.062       0.103    -14.3
+vwap     BTC  dev        1494  -0.360  -10.60    34%          -0.113       0.246   -537.3
+vwap     BTC  holdout     324  -0.482   -6.53    33%          -0.142       0.339   -156.0
+orb      ETH  dev        1262   0.066    1.74    44%           0.151       0.085     83.8
+orb      ETH  holdout     246  -0.075   -1.07    40%           0.006       0.081    -18.5
+asia     ETH  dev        1672  -0.030   -1.38    43%           0.030       0.060    -50.0
+asia     ETH  holdout     340   0.018    0.27    43%           0.098       0.080      6.1
+vwap     ETH  dev        1549  -0.334  -10.29    33%          -0.150       0.184   -517.3
+vwap     ETH  holdout     302  -0.509   -7.07    28%          -0.270       0.239   -153.8
+
+VERDICT (works = dev avg R > 0 with t >= 2 AND holdout avg R > 0)
+  orb   BTC: dev +0.030 R (t +0.8)  holdout -0.150 R  -> no
+  asia  BTC: dev -0.102 R (t -4.5)  holdout -0.041 R  -> no
+  vwap  BTC: dev -0.360 R (t -10.6)  holdout -0.482 R  -> no
+  orb   ETH: dev +0.066 R (t +1.7)  holdout -0.075 R  -> no
+  asia  ETH: dev -0.030 R (t -1.4)  holdout +0.018 R  -> no
+  vwap  ETH: dev -0.334 R (t -10.3)  holdout -0.509 R  -> no
+
+HYROTRADER $5K TRIAL, all 7-day windows, whole period (pass / fail / not passed in time)
+strategy coin            risk 0.5%            risk 1.0%            risk 1.5%            risk 2.0%            risk 2.5%
+orb      BTC          0%/  0%/100%         0%/  0%/100%         0%/  0%/100%         0%/  1%/ 99%         1%/  4%/ 95%
+asia     BTC          0%/  0%/100%         0%/  0%/100%         0%/  0%/100%         0%/  2%/ 98%         1%/  7%/ 93%
+vwap     BTC          0%/  0%/100%         2%/  0%/ 98%         3%/  9%/ 89%         3%/ 24%/ 74%         3%/ 39%/ 59%
+orb      ETH          0%/  0%/100%         0%/  0%/100%         0%/  0%/100%         0%/  1%/ 99%         1%/  4%/ 95%
+asia     ETH          0%/  0%/100%         0%/  0%/100%         1%/  0%/ 99%         1%/  1%/ 98%         1%/  4%/ 95%
+vwap     ETH          0%/  0%/100%         3%/  0%/ 97%         3%/  6%/ 90%         3%/ 22%/ 75%         3%/ 36%/ 60%

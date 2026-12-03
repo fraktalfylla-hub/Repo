@@ -39,6 +39,18 @@ def make_data_exchange(cfg: ExchangeConfig):
     return make_exchange(cfg, testnet=False), cfg.symbol
 
 
+def _with_retry(fn, tries: int = 6):
+    """Retry on rate limits and transient network errors with exponential backoff."""
+    import ccxt
+    for attempt in range(tries):
+        try:
+            return fn()
+        except (ccxt.RateLimitExceeded, ccxt.NetworkError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def fetch_ohlcv(ex, symbol: str, timeframe: str, since_ms: int, until_ms: int | None = None,
                 limit: int | None = None) -> pd.DataFrame:
     step = timeframe_seconds(timeframe) * 1000
@@ -46,7 +58,7 @@ def fetch_ohlcv(ex, symbol: str, timeframe: str, since_ms: int, until_ms: int | 
     limit = limit or (300 if ex.id.startswith("coinbase") else 1000)
     out, cursor = [], since_ms
     while cursor < until_ms:
-        batch = ex.fetch_ohlcv(symbol, timeframe, since=cursor, limit=limit)
+        batch = _with_retry(lambda: ex.fetch_ohlcv(symbol, timeframe, since=cursor, limit=limit))
         if not batch:  # nothing in this window (e.g. before listing): skip ahead
             cursor += step * limit
             continue

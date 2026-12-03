@@ -53,3 +53,25 @@ Avkastningen är per enhet nominellt belopp. På insatt kapital (1,2–2x) blir 
 Funding har sjunkit från ~24 % (2024) till 1–6 % (2026). På dagens nivå ger carry
 ungefär lika mycket som eller mindre än ett sparkonto, men med börsrisk ovanpå.
 Strategin kräver två ben (spot + perp) och kan inte köras på ett propkonto.
+
+---
+
+# Daytrading-forskning (körd 2026-12-03)
+
+15-minutersdata BTC/ETH dec 2020 – dec 2026 (Coinbase). Parametrarna låstes innan körningen,
+ingenting optimerades. Allt stängs samma dag. Long och short. Fullständig körning:
+`daytrade_research_output.txt`, metod: `scripts/daytrade_research.py`.
+
+| Strategi | BTC utveckling → holdout | ETH utveckling → holdout |
+|---|---|---|
+| Opening range breakout (USA-öppning) | +0,03 R → **−0,15 R** | +0,07 R → **−0,08 R** |
+| Asien-intervall vid London-öppning | −0,10 R → −0,04 R | −0,03 R → +0,02 R |
+| VWAP-reversion | −0,36 R → −0,48 R | −0,33 R → −0,51 R |
+
+- **Ingen strategi klarade kraven** (utveckling > 0 med t ≥ 2 och holdout > 0).
+- **Avgifterna avgör.** Opening range breakout hade +0,13–0,15 R per affär *före* avgifter
+  under utvecklingsperioden, men avgifterna tog 0,08–0,10 R, och på holdout-året försvann
+  även bruttoedgen.
+- VWAP-reversion var negativ redan före avgifter: priset fortsatte oftare än det vände.
+- HyroTrader-provperioden: 0–3 % klarade, oavsett strategi och risk. Högre risk gav bara fler
+  underkända.
