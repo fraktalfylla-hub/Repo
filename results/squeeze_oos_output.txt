@@ -1,0 +1,20 @@
+Data to 2026-12-03, holdout from 2025-12-03
+
+Calibration, BTC/ETH/SOL on daily bars (1h test had dev +0.34 / +0.14 / -0.04 R):
+  BTC: n  22  mean -0.214 R  win 41%
+  ETH: n  24  mean +0.207 R  win 38%
+  SOL: n  23  mean +0.491 R  win 61%
+
+NEW COINS (12 coins, 271 trades, 106 trades/yr in total)
+  mean +0.237 R per trade, win 47%, t (monthly) +0.96
+  last 365 days: n 146, mean +0.012 R
+  VERDICT: does not work
+
+Per year (new coins):
+      count   mean
+time              
+2024     22  0.904
+2025    115  0.421
+2026    134 -0.031
+
+Coins with positive mean: 10 of 12

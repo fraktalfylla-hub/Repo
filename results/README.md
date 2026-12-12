@@ -154,3 +154,23 @@ Varje vecka: köp de starkaste och blanka de svagaste mynten (eller tvärtom eft
   förlorade på holdout-året.
 - Fundingstrategin tjänade 10–15 % per år i funding men förlorade 28–31 % på priset: mynten
   med hög funding fortsatte uppåt.
+
+---
+
+# Nya vinklar: CME-gap, extremdagar, volatilitetskompression, parhandel (körd 2026-12-12)
+
+Timdata BTC/ETH/SOL, regler bestämda i förväg, samma holdout-år som tidigare.
+Metod: `scripts/structural_research.py`, körning: `structural_research_output.txt`.
+
+| Idé | Resultat |
+|---|---|
+| **CME-gap fylls** (handla tillbaka mot fredagens pris) | Fungerar inte. BTC −0,27 R (t −3,2). Gapet fylls *mer sällan* än slumpen: 39 % mot ~50 %. |
+| **Extremdag** (köp efter krasch, blanka efter rusning, 2,5 σ) | Fungerar inte. SOL köp efter krasch −0,70 R (t −5,1): kraschen fortsatte. |
+| **Volatilitetskompression** (utbrott efter lugn period) | Klarade inte kraven, men positiv på 2 av 3 mynt i båda perioderna. |
+| **Parhandel** (ETH/BTC, SOL/BTC, SOL/ETH tillbaka mot snittet) | Fungerar inte. Förhållandena trendar i stället för att vända. |
+
+## Kompressionen testad på nya mynt (`scripts/squeeze_oos.py`)
+Samma regler, oförändrade, på 12 likvida Hyperliquid-mynt som inte ingick (dagsdata):
++0,24 R per affär och positiv på 10 av 12 mynt, **men** t 0,96 (månadssnitt) och ±0 det
+senaste året (2024 +0,90 R, 2025 +0,42 R, 2026 −0,03 R). **Klarar inte kraven.** Antingen
+slump, eller en effekt som har försvunnit.
