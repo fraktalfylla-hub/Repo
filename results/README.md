@@ -174,3 +174,27 @@ Samma regler, oförändrade, på 12 likvida Hyperliquid-mynt som inte ingick (da
 +0,24 R per affär och positiv på 10 av 12 mynt, **men** t 0,96 (månadssnitt) och ±0 det
 senaste året (2024 +0,90 R, 2025 +0,42 R, 2026 −0,03 R). **Klarar inte kraven.** Antingen
 slump, eller en effekt som har försvunnit.
+
+---
+
+# Positionering: likvidationer, öppna positioner, long/short-kvot (körd 2026-12-12)
+
+Data: Coinalyze, dagligen nov 2022 – dec 2026, 19 stora mynt, öppna positioner och
+likvidationer summerade över Binance, Bybit och OKX. Regler bestämda i förväg.
+Metod: `scripts/positioning_research.py` (hämtning: `scripts/fetch_coinalyze.py`),
+körning: `positioning_research_output.txt`.
+
+| Variant | Utveckling (R per affär) | Holdout-året | Mynt med plus |
+|---|---|---|---|
+| Köp efter våg av likviderade långa | +0,16 (t 1,7), 756 affärer | **−0,10** | 14/19 |
+| Blanka efter våg av likviderade korta | −0,12 | +0,05 | 6/19 |
+| Köp när de flesta är korta och fler tillkommer | +0,16 (t 1,1) | −0,03 | 11/19 |
+| **Blanka när de flesta är långa och fler tillkommer** | +0,11 (t 0,8) | **+0,32**, 84 affärer, 62 % vinst | 13/19 |
+| Mynt mot mynt: köp där positioner stängs, blanka där de ökar | −29 %/år | +2 %/år | |
+
+- **Ingenting klarade kraven** (t ≥ 2 på utvecklingsperioden och plus på holdout).
+- "Köp efter likvidationsvåg" var nära på utvecklingsperioden men förlorade på holdout-året.
+- **"Blanka trängda långa" är den enda som var positiv i båda perioderna** och på 13 av 19
+  mynt. Utvecklingsresultatet är för svagt för att räknas som bevisat. Den kan testas framåt på
+  papper med ny data, men det kräver ett halvår för ett användbart antal affärer
+  (~100 affärer per år över alla mynt).

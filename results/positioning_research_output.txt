@@ -1,0 +1,8 @@
+19 coins, data to 2026-12-11, holdout from 2025-12-11
+
+variant                                    | dev n  mean R  t(mo)  win | hold n  mean R  win | coins + verdict
+T1 flush LONG after long liquidations      |   756  +0.157  +1.73  55% |    313  -0.099  43% |  14/19  
+T1 flush SHORT after short liquidations    |   475  -0.119  -0.45  46% |    257  +0.047  56% |   6/19  
+T2 crowd LONG crowded shorts               |   374  +0.164  +1.06  44% |    144  -0.026  47% |  11/19  
+T2 crowd SHORT crowded longs               |   261  +0.110  +0.82  51% |     84  +0.315  62% |  13/19  
+T3 oi_xs long OI-drop / short OI-surge     |   160 weeks  -29.2%/yr t -1.14 |  52 weeks   +2.0%/yr | 
