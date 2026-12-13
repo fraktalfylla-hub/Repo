@@ -10,7 +10,9 @@ Per coin, daily:
   oi     open interest in USD, summed over Binance + Bybit + OKX USDT perps (close of day)
   liq    long / short liquidations in USD, summed over the same three
   lsr    Binance long/short account ratio
-Writes data/coinalyze/<COIN>.csv
+Writes data/coinalyze/<COIN>.csv (buy_volume = taker buy volume).
+Also spot closes for the Coinbase premium: Coinbase BTC-USD / ETH-USD, Binance BTCUSDT /
+ETHUSDT and Coinbase USDT-USD -> data/coinalyze_spot/spot.csv
 """
 from __future__ import annotations
 
@@ -58,11 +60,25 @@ def frame(rows: list, cols: dict) -> pd.DataFrame:
     return df.set_index("date")[list(cols)].rename(columns=cols)
 
 
+SPOT = {"BTCUSD.C": "btc_cb", "BTCUSD.A": "btc_bn", "ETHUSD.C": "eth_cb", "ETHUSD.A": "eth_bn",
+        "USDTUSD.C": "usdt_usd"}
+
+
+def spot(key: str) -> None:
+    out = OUT.parent / "coinalyze_spot"
+    out.mkdir(exist_ok=True)
+    data = {d["symbol"]: d["history"] for d in get("ohlcv-history", list(SPOT), {}, key)}
+    df = pd.concat([frame(data[s], {"c": n}) for s, n in SPOT.items()], axis=1)
+    df.to_csv(out / "spot.csv")
+    print(f"spot: {len(df)} days {df.index[0].date()} -> {df.index[-1].date()}", flush=True)
+
+
 def main():
     key = os.environ.get("COINALYZE_API_KEY")
     if not key:
         sys.exit("Set COINALYZE_API_KEY")
     OUT.mkdir(parents=True, exist_ok=True)
+    spot(key)
     for i in range(0, len(COINS), 5):
         batch = COINS[i:i + 5]
         syms = [v.format(c=c) for c in batch for v in VENUES]
@@ -73,7 +89,7 @@ def main():
         ls = {d["symbol"]: d["history"] for d in get("long-short-ratio-history", binance, {}, key)}
         for c in batch:
             a = f"{c}USDT_PERP.A"
-            df = frame(px[a], {"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"})
+            df = frame(px[a], {"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume", "bv": "buy_volume"})
             oi_sum = sum(frame(oi[v.format(c=c)], {"c": "oi"})["oi"] for v in VENUES if oi.get(v.format(c=c)))
             lq_parts = [frame(lq[v.format(c=c)], {"l": "liq_long", "s": "liq_short"})
                         for v in VENUES if lq.get(v.format(c=c))]
