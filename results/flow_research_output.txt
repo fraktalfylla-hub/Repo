@@ -1,0 +1,14 @@
+A NEW LISTINGS (short day 2 -> day 15, stop +25 %), % per trade, costs included
+  dev 2023-2024      n  84 | raw  -1.71% (win 48%) | hedged  -0.70% (win 51%, t(month) +0.61) | stopped 44%
+  holdout 2025-2026  n  67 | raw  +8.40% (win 55%) | hedged  +8.20% (win 55%, t(month) +1.02) | stopped 42%
+  VERDICT (hedged): does not work
+  per listing year (hedged mean, n): {2023: (np.float64(1.0), 35), 2024: (np.float64(-1.9), 49), 2025: (np.float64(10.2), 57), 2026: (np.float64(-3.0), 10)}
+
+B/C weekly, holdout from 2025-12-06
+  (BTC premium: median +0.003%, data from 2022-01-01)
+B premium BTC always               |  177 wk  +38.7%/yr t +1.69 |  53 wk +151.4%/yr | 
+B premium BTC strong               |  177 wk  +18.0%/yr t +1.35 |  53 wk  +20.4%/yr | 
+  (ETH premium: median +0.001%, data from 2022-01-01)
+B premium ETH always               |  177 wk   -5.5%/yr t +0.50 |  53 wk  +64.2%/yr | 
+B premium ETH strong               |  177 wk   +7.2%/yr t +0.70 |  53 wk  +13.6%/yr | 
+C flow long buyers / short sellers |  203 wk   -1.3%/yr t +0.26 |  53 wk  -28.6%/yr | 

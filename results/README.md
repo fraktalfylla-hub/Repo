@@ -198,3 +198,29 @@ körning: `positioning_research_output.txt`.
   mynt. Utvecklingsresultatet är för svagt för att räknas som bevisat. Den kan testas framåt på
   papper med ny data, men det kräver ett halvår för ett användbart antal affärer
   (~100 affärer per år över alla mynt).
+
+---
+
+# Nya listningar, Coinbase-premien, köp/säljtryck (körd 2026-12-13)
+
+Metod: `scripts/flow_research.py`, körning: `flow_research_output.txt`. Regler bestämda i förväg.
+
+| Test | Utveckling | Holdout | Klarar |
+|---|---|---|---|
+| Blanka nya Hyperliquid-listningar dag 2–15 (BTC-hedgat) | −0,7 % per affär (2023–24) | +8,2 % (2025–26), men −3 % 2026 | Nej |
+| **Coinbase-premien BTC**, veckovis long/short | **+39 %/år, t 1,69** | **+151 %/år** | Nej (t < 2) |
+| Coinbase-premien BTC, bara starka signaler | +18 %/år, t 1,35 | +20 %/år | Nej |
+| Coinbase-premien ETH | −6 % till +7 %/år | +14 till +64 %/år | Nej |
+| Köp mynt med mest aggressiva köp, blanka minst | −1 %/år | −29 %/år | Nej |
+
+## Coinbase-premien BTC: den starkaste kandidaten hittills
+Klarade inte kravet (t 1,69 mot 2), men kontroller i efterhand (utforskande, inte förregistrerat):
+- Positiv varje kalenderår 2022–2026, träff 50–61 % av veckorna.
+- Låg samvariation med vanlig trendföljning (0,22); en 4-veckors trendstrategi gav +33 %/år
+  respektive +35 % på samma perioder.
+- Premien förutsäger nästa dag, dagen därpå och dag 3–7 även när man tar hänsyn till senaste
+  veckans prisrörelse: t ≈ +3 på utvecklingsperioden, t ≈ +1,5 på holdout-året (samma tecken).
+- Känslig för exakt vilken dag signalen läses: en dag gammal signal gav bara +5 %/år på
+  utvecklingsperioden, medan en dags senare ingång gav +46 %/år.
+Bedömning: troligen ett verkligt men svagt samband. Behöver ett framåttest på ny data innan
+pengar används.
